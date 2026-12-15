@@ -28,6 +28,7 @@ export type EditorialArticle = {
   readTime: string;
   art: "ai" | "systems" | "opensource" | "space" | "design" | "edge";
   artLabel: string;
+  image: string;
   tags: string[];
   takeaways: string[];
   sections: ArticleSection[];
@@ -61,6 +62,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     readTime: "6 min read",
     art: "ai",
     artLabel: "LOCAL INFERENCE",
+    image: "/images/ai-local-workflows.jpg",
     tags: ["Ollama", "Quantization", "Edge AI", "Privacy"],
     takeaways: [
       "Hybrid routing cuts API spend by 60–80% without sacrificing answer quality on structured tasks.",
@@ -103,6 +105,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     readTime: "5 min read",
     art: "systems",
     artLabel: "EDGE + WIRE",
+    image: "/images/static-edge-wires.jpg",
     tags: ["Next.js", "Static Export", "Resilience", "CDN"],
     takeaways: [
       "Pre-rendered shells eliminate cold-start latency for readers arriving from social feeds.",
@@ -136,14 +139,15 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     excerpt:
       "Top maintainers are replacing cryptic version tags with narrative dispatches explaining benchmarks, migration paths, and breaking-change rationale.",
     author: {
-      name: "Elena Rostova",
-      role: "Open Source Correspondent",
-      initials: "ER",
+      name: "Siva Veludurthi",
+      role: "Software Engineer · StageVerge",
+      initials: "SV",
     },
     publishedAt: "Dec 13, 2026",
     readTime: "4 min read",
     art: "opensource",
     artLabel: "OPEN DISPATCH",
+    image: "/images/open-source-dispatch.jpg",
     tags: ["Open Source", "Maintainers", "Changelogs", "Community"],
     takeaways: [
       "Narrative release posts reduce duplicate upgrade issues in community forums.",
@@ -169,14 +173,15 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     excerpt:
       "From launch cadence trackers to deep-space DSN status streams, structured public data has turned space coverage into a real-time discipline.",
     author: {
-      name: "Nadia Okafor",
-      role: "Science & Aerospace Desk",
-      initials: "NO",
+      name: "Siva Veludurthi",
+      role: "Software Engineer · StageVerge",
+      initials: "SV",
     },
     publishedAt: "Dec 12, 2026",
     readTime: "7 min read",
     art: "space",
     artLabel: "ORBITAL DATA",
+    image: "/images/orbital-telemetry.jpg",
     tags: ["Spaceflight", "Telemetry", "Open Data", "Science"],
     takeaways: [
       "Open flight APIs standardize mission metadata across dozens of launch providers.",
@@ -202,14 +207,15 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     excerpt:
       "Readers spend longer with dispatches when typography, hairline dividers, and deliberate accent signals replace flashing carousels.",
     author: {
-      name: "Aarav Menon",
-      role: "Design Systems Lead",
-      initials: "AM",
+      name: "Siva Veludurthi",
+      role: "Software Engineer · StageVerge",
+      initials: "SV",
     },
     publishedAt: "Dec 10, 2026",
     readTime: "5 min read",
     art: "design",
     artLabel: "CALM UI",
+    image: "/images/editorial-dark-ui.jpg",
     tags: ["Typography", "Dark Mode", "Editorial UX", "Accessibility"],
     takeaways: [
       "Warm off-white ink (#f2f1ed) on deep charcoal (#090a0d) reduces halation during long reads.",
@@ -234,14 +240,15 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     excerpt:
       "Pulling headlines from diverse community APIs requires strict URL checks, resilient date parsing, and transparent source attribution.",
     author: {
-      name: "Samira Patel",
-      role: "Security & Web Editor",
-      initials: "SP",
+      name: "Siva Veludurthi",
+      role: "Software Engineer · StageVerge",
+      initials: "SV",
     },
     publishedAt: "Dec 08, 2026",
     readTime: "6 min read",
     art: "edge",
     artLabel: "CLEAN WIRE",
+    image: "/images/sanitized-news-pipelines.jpg",
     tags: ["TypeScript", "Security", "APIs", "Aggregation"],
     takeaways: [
       "Always enforce https:// protocol checks before rendering external article links.",

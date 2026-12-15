@@ -5,23 +5,23 @@ import { Icon } from "./icons";
 
 const OLLAMA_URL = "http://localhost:11434";
 const SYSTEM_PROMPT =
-  "You are StageVerge Pulse's concise newsroom analyst. Help readers summarize, connect, and contextualize the supplied live news headlines and editorial dispatches. Ground all claims strictly in the provided context.";
+  "You are StageVerge AI's executive newsroom analyst. Help readers summarize, connect, and contextualize the supplied live news headlines, StageVerge AI pillars, and editorial dispatches. Ground all claims strictly in the provided context.";
 
 const QUICK_FAQS = [
   {
     question: "Where do live headlines come from?",
     answer:
-      "StageVerge Pulse fetches directly in your browser from Hacker News (Algolia API), DEV Community, and Spaceflight News API, refreshing automatically every 10 minutes.",
+      "StageVerge fetches directly in your browser from Hacker News (Algolia API), DEV Community, and Spaceflight News API, refreshing automatically every 10 minutes.",
   },
   {
-    question: "What happens if I am offline?",
+    question: "How does StageVerge AI work without a backend?",
     answer:
-      "Each upstream feed has an independent fallback so the editorial stories, press directory, and reading list continue working seamlessly.",
+      "You can generate an instant built-in executive brief from the loaded headlines anytime, or connect your local Ollama at http://localhost:11434 for full conversational AI streaming.",
   },
   {
-    question: "How does the local AI news brief work?",
+    question: "Who builds StageVerge?",
     answer:
-      "When Ollama is running locally at http://localhost:11434, this drawer sends the visible headlines directly to your local model—never through an external server.",
+      "StageVerge is engineered by Siva Veludurthi (@sivamohanbabu), focusing on AI 3D explorers, NVIDIA DGX / OpenUSD digital twins, and modern web platforms.",
   },
 ];
 
@@ -36,10 +36,12 @@ export default function OllamaBrief({
   open,
   onOpenChange,
   newsContext,
+  instantBriefText,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   newsContext: string;
+  instantBriefText: string;
 }) {
   const [models, setModels] = useState<string[]>([]);
   const [selectedModel, setSelectedModel] = useState("");
@@ -51,7 +53,7 @@ export default function OllamaBrief({
       id: "welcome",
       role: "assistant",
       content:
-        "Ask for a 3-bullet executive brief of today's live press wire, compare industry trends, or check the newsroom FAQs below.",
+        "Welcome to StageVerge AI Copilot. Click 'Instant Wire Digest' for an immediate local summary, or connect Ollama for custom conversational Q&A.",
     },
   ]);
   const abortRef = useRef<AbortController | null>(null);
@@ -89,6 +91,14 @@ export default function OllamaBrief({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open, onOpenChange]);
 
+  function handleInstantDigest() {
+    setMessages((prev) => [
+      ...prev,
+      { id: `u-${Date.now()}`, role: "user", content: "Generate Instant Wire Digest" },
+      { id: `a-${Date.now()}`, role: "assistant", content: instantBriefText },
+    ]);
+  }
+
   async function sendPrompt(promptText: string) {
     const trimmed = promptText.trim();
     if (!trimmed || isSending) return;
@@ -113,7 +123,9 @@ export default function OllamaBrief({
 
     try {
       if (!selectedModel) {
-        throw new Error("No local Ollama model detected. Start Ollama and retry.");
+        throw new Error(
+          "No local Ollama model detected. Use 'Instant Wire Digest' above, or start Ollama (`ollama serve`) and retry.",
+        );
       }
 
       const res = await fetch(`${OLLAMA_URL}/api/chat`, {
@@ -194,17 +206,17 @@ export default function OllamaBrief({
         if (e.target === e.currentTarget) onOpenChange(false);
       }}
     >
-      <aside className="brief-drawer" aria-label="AI News Brief">
+      <aside className="brief-drawer" aria-label="StageVerge AI Copilot">
         <div className="brief-drawer-header">
           <div>
-            <p className="sony-kicker">LOCAL AI BRIEFING</p>
-            <h2>Newsroom Assistant</h2>
+            <p className="sony-kicker">STAGEVERGE AI COPILOT</p>
+            <h2>Ask StageVerge AI</h2>
           </div>
           <button
             type="button"
             className="brief-close-btn"
             onClick={() => onOpenChange(false)}
-            aria-label="Close AI News Brief"
+            aria-label="Close StageVerge AI"
           >
             <Icon name="close" size={18} />
           </button>
@@ -216,8 +228,8 @@ export default function OllamaBrief({
             {status === "checking"
               ? "Checking localhost:11434…"
               : status === "connected"
-                ? `Connected (${models.length} model${models.length === 1 ? "" : "s"})`
-                : "Ollama offline · FAQs available"}
+                ? `Ollama Connected (${models.length} model${models.length === 1 ? "" : "s"})`
+                : "Instant Brief ready · Ollama offline"}
           </span>
           <button
             type="button"
@@ -245,23 +257,17 @@ export default function OllamaBrief({
         )}
 
         <div className="brief-quick-prompts">
-          <button
-            type="button"
-            onClick={() =>
-              void sendPrompt("Summarize today's top 3 stories in bullet points.")
-            }
-            disabled={isSending || status !== "connected"}
-          >
-            <Icon name="spark" size={13} /> 3-bullet brief
+          <button type="button" onClick={handleInstantDigest}>
+            <Icon name="spark" size={13} /> Instant Wire Digest
           </button>
           <button
             type="button"
             onClick={() =>
-              void sendPrompt("What are the key AI & engineering trends right now?")
+              void sendPrompt("Summarize today's top 3 stories and AI themes.")
             }
             disabled={isSending || status !== "connected"}
           >
-            <Icon name="news" size={13} /> Key themes
+            <Icon name="news" size={13} /> Ollama Summary
           </button>
         </div>
 
@@ -277,7 +283,7 @@ export default function OllamaBrief({
         </div>
 
         <details className="brief-faqs">
-          <summary>Newsroom FAQs (works offline)</summary>
+          <summary>AI &amp; Newsroom FAQs</summary>
           <div className="brief-faq-list">
             {QUICK_FAQS.map((faq) => (
               <div key={faq.question} className="brief-faq-item">
@@ -293,8 +299,8 @@ export default function OllamaBrief({
             type="text"
             placeholder={
               status === "connected"
-                ? "Ask about today's headlines…"
-                : "Start Ollama to chat with live news…"
+                ? "Ask StageVerge AI about today's news…"
+                : "Click 'Instant Wire Digest' or start Ollama…"
             }
             value={input}
             onChange={(e) => setInput(e.target.value)}

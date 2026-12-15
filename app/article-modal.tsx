@@ -89,6 +89,12 @@ export default function ArticleModal({
           className={`article-modal-banner visual-${article.art}`}
           aria-hidden="true"
         >
+          <img
+            src={article.image}
+            alt=""
+            className="modal-banner-img"
+          />
+          <div className="modal-banner-scrim" />
           <span className="banner-kicker">STAGEVERGE.COM · PRESS DISPATCH</span>
           <span className="banner-core">{article.artLabel}</span>
           <span className="banner-footer">GLOBAL NEWSROOM · FEATURE REPORT</span>

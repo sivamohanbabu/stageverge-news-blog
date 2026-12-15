@@ -24,6 +24,7 @@ export const AUTHOR_PROFILE = {
   website: "https://sattjiva.com",
   stagevergeUrl: "https://stageverge.com",
   githubUrl: "https://github.com/sivamohanbabu",
+  image: "/images/author-workspace.jpg",
   tracks: [
     "All",
     "AI & 3D Explorers",

@@ -47,6 +47,15 @@ export default function AuthorSection() {
         <div className="author-showcase-grid">
           {/* Author Profile Card */}
           <aside className="author-profile-card">
+            <div className="author-studio-visual">
+              <img
+                src={AUTHOR_PROFILE.image}
+                alt="AI & Datacenter Digital Twin engineering studio"
+                className="author-studio-img"
+                loading="lazy"
+              />
+              <span className="author-studio-tag">AI SYSTEMS · DIGITAL TWINS</span>
+            </div>
             <div className="author-card-banner">
               <div className="author-monogram">{AUTHOR_PROFILE.initials}</div>
               <div>

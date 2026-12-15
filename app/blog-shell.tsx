@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import AiCoreStudio from "./ai-core-studio";
 import ArticleModal from "./article-modal";
 import AuthorSection from "./author-section";
 import {
@@ -32,12 +33,12 @@ type SavedBookmark =
   | { kind: "story"; id: string; title: string; meta: string; url: string };
 
 const navLinks = [
-  { label: "The Latest", id: "editorial" },
-  { label: "Press Wire", id: "wire" },
-  { label: "Topics", id: "topics" },
+  { label: "AI Core", id: "ai-studio" },
+  { label: "Insights", id: "editorial" },
+  { label: "Live Wire", id: "wire" },
+  { label: "Capabilities", id: "topics" },
   { label: "Author", id: "author" },
-  { label: "Reading List", id: "bookmarks" },
-  { label: "Sources", id: "sources" },
+  { label: "Saved", id: "bookmarks" },
 ];
 
 const worldClockCities = [
@@ -313,6 +314,20 @@ export default function BlogShell() {
     return `LIVE WIRE HEADLINES:\n${headlineLines}\n\nEDITORIAL DISPATCHES:\n${editorialLines}`;
   }, [stories]);
 
+  const instantBriefText = useMemo(() => {
+    const topThree = stories.slice(0, 3);
+    const lines = topThree.map(
+      (s, i) => `${i + 1}. [${s.category}] ${s.title} (${s.provider} · ${s.source})`,
+    );
+    return [
+      `Executive Brief (${wireLive ? "Live Wire" : "Sample Digest"} · ${stories.length} stories indexed):`,
+      "",
+      ...lines,
+      "",
+      `Top Insights: ${EDITORIAL_ARTICLES[0].title} — plus ${EDITORIAL_ARTICLES.length} technical dispatches ready below.`,
+    ].join("\n");
+  }, [stories, wireLive]);
+
   function handleDigestSubmit(event: FormEvent) {
     event.preventDefault();
     if (!digestEmail.trim()) return;
@@ -325,13 +340,13 @@ export default function BlogShell() {
   }
 
   return (
-    <div className="sony-shell">
+    <div className="sony-shell infosys-shell">
       <div className="scroll-progress-bar" aria-hidden="true">
         <span style={{ width: `${pageProgress}%` }} />
       </div>
 
-      {/* Sony-style Black Global Header */}
-      <header className="sony-header">
+      {/* Infosys-style Top Enterprise Utility & AI Bar */}
+      <header className="sony-header infosys-header">
         <div className="sony-header-inner">
           <div className="sony-header-left">
             <button
@@ -343,8 +358,11 @@ export default function BlogShell() {
               <Icon name={menuOpen ? "close" : "menu"} size={20} />
             </button>
 
-            <a href="#top" className="sony-wordmark">
-              STAGEVERGE<span className="wordmark-sub">.COM</span>
+            <a href="#top" className="infosys-brand-lockup">
+              <span className="sony-wordmark">
+                STAGEVERGE<span className="wordmark-sub">AI</span>
+              </span>
+              <span className="infosys-tagline">Navigate your AI next</span>
             </a>
 
             <nav className="sony-nav" aria-label="Global navigation">
@@ -362,10 +380,10 @@ export default function BlogShell() {
               <input
                 ref={searchRef}
                 type="search"
-                placeholder="Search newsroom..."
+                placeholder="Search AI & news..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                aria-label="Search newsroom"
+                aria-label="Search AI insights and news"
               />
               <kbd>/</kbd>
             </label>
@@ -389,7 +407,7 @@ export default function BlogShell() {
               </summary>
               <div className="world-clock-popover">
                 <div className="world-clock-heading">
-                  <strong>GLOBAL EDITIONS</strong>
+                  <strong>GLOBAL CENTERS</strong>
                   <span>{worldClockNow ? localTimeZone : "Local time"}</span>
                 </div>
                 <div className="world-clock-list">
@@ -414,11 +432,11 @@ export default function BlogShell() {
 
             <button
               type="button"
-              className="sony-ai-trigger"
+              className="sony-ai-trigger infosys-ai-pill"
               onClick={() => setBriefOpen(true)}
             >
               <Icon name="spark" size={14} />
-              <span>AI Brief</span>
+              <span>Ask StageVerge AI</span>
             </button>
           </div>
         </div>
@@ -438,36 +456,36 @@ export default function BlogShell() {
         )}
       </header>
 
-      {/* Sony Breadcrumb & Edition Bar */}
+      {/* Enterprise Breadcrumb & Status Ribbon */}
       <div className="sony-breadcrumb-bar" id="top">
         <div className="sony-container sony-breadcrumb-inner">
           <div className="sony-breadcrumbs">
             <span>stageverge.com</span>
             <span aria-hidden="true">›</span>
-            <span>Global Newsroom</span>
+            <span>AI-First Newsroom</span>
             <span aria-hidden="true">›</span>
-            <strong>Latest Dispatches &amp; Author Desk</strong>
+            <strong>Insights, Live Intelligence &amp; Engineering</strong>
           </div>
           <div className="sony-edition-meta">
             <span>{today || "Global Edition"}</span>
             <span className={`sony-live-chip${wireLive ? " live" : ""}`}>
               <i />
               {wireLoading
-                ? "Syncing Wire"
+                ? "Syncing AI Wire"
                 : wireLive
-                  ? "Live Wire Active"
+                  ? "Live AI Wire Active"
                   : "Sample Digest"}
             </span>
           </div>
         </div>
       </div>
 
-      {/* Sony Widescreen Dark Interactive Hero Showcase Carousel */}
-      <section className="sony-hero" aria-labelledby="hero-title">
+      {/* Infosys-Style AI-First Hero Showcase */}
+      <section className="sony-hero infosys-hero" aria-labelledby="hero-title">
         <div className="sony-container sony-hero-grid">
           <div className="sony-hero-copy" key={activeHeroArticle.id}>
             <span className="sony-hero-eyebrow">
-              DISPATCH 0{heroIdx + 1} / 0{heroSlides.length} ·{" "}
+              STAGEVERGE AI · FEATURED 0{heroIdx + 1} / 0{heroSlides.length} ·{" "}
               {activeHeroArticle.category.toUpperCase()}
             </span>
             <h1 id="hero-title">{activeHeroArticle.title}</h1>
@@ -491,8 +509,12 @@ export default function BlogShell() {
                 className="sony-btn-primary"
                 onClick={() => setSelectedArticle(activeHeroArticle)}
               >
-                Read Feature Dispatch <Icon name="arrow" size={16} />
+                Know More <Icon name="arrow" size={16} />
               </button>
+              <a href="#ai-studio" className="sony-btn-ghost">
+                <Icon name="spark" size={15} />
+                Explore AI Core
+              </a>
               <button
                 type="button"
                 className="sony-btn-ghost"
@@ -506,11 +528,10 @@ export default function BlogShell() {
                   }
                   size={15}
                 />
-                {savedIdSet.has(activeHeroArticle.id) ? "Saved" : "Save Story"}
+                {savedIdSet.has(activeHeroArticle.id) ? "Saved" : "Save"}
               </button>
             </div>
 
-            {/* Interactive Carousel Controls */}
             <div className="hero-carousel-bar" role="group" aria-label="Featured dispatch switcher">
               <button
                 type="button"
@@ -562,21 +583,21 @@ export default function BlogShell() {
             onClick={() => setSelectedArticle(activeHeroArticle)}
             title="Click to read featured dispatch"
           >
-            <div className="lens-outer" />
-            <div className="lens-mid" />
-            <div className="lens-inner">
-              <span className="lens-glint" />
-              <span className="lens-aperture">{activeHeroArticle.artLabel}</span>
-            </div>
-            <span className="hero-spec-badge top">STAGEVERGE.COM · LIVE</span>
-            <span className="hero-spec-badge bottom">CLICK TO READ ↗</span>
+            <img
+              src={activeHeroArticle.image}
+              alt={activeHeroArticle.title}
+              className="hero-visual-img"
+            />
+            <div className="hero-visual-scrim" aria-hidden="true" />
+            <span className="hero-spec-badge top">STAGEVERGE.COM · {activeHeroArticle.artLabel}</span>
+            <span className="hero-spec-badge bottom">KNOW MORE ↗</span>
           </div>
         </div>
 
         {/* Breaking News Ribbon */}
         <div className="sony-ticker-strip">
           <div className="sony-container sony-ticker-inner">
-            <span className="sony-ticker-label">BREAKING WIRE</span>
+            <span className="sony-ticker-label">LIVE AI WIRE</span>
             <div className="sony-ticker-scroll">
               {stories.slice(0, 4).map((story) => (
                 <a
@@ -596,13 +617,21 @@ export default function BlogShell() {
         </div>
       </section>
 
-      {/* THE LATEST — Asymmetric Sony Bento Showcase + Interactive Controls */}
+      {/* INFOSYS TOPAZ-INSPIRED INTERACTIVE AI CORE STUDIO */}
+      <AiCoreStudio
+        stories={stories}
+        isLive={wireLive}
+        onOpenAiBrief={() => setBriefOpen(true)}
+        onFilterCategory={(cat) => setSelectedCategory(cat)}
+      />
+
+      {/* INSIGHTS & PERSPECTIVES — Bento Showcase with AI Images */}
       <section className="sony-section" id="editorial" aria-labelledby="latest-title">
         <div className="sony-container">
           <div className="sony-section-head">
             <div>
-              <p className="sony-kicker">EDITORIAL DISPATCHES</p>
-              <h2 id="latest-title">The Latest</h2>
+              <p className="sony-kicker">INSIGHTS &amp; PERSPECTIVES</p>
+              <h2 id="latest-title">Latest AI &amp; Tech Dispatches</h2>
             </div>
 
             <div className="editorial-toolbar-group">
@@ -640,9 +669,8 @@ export default function BlogShell() {
             </div>
           </div>
 
-          {/* Interactive Tag Quick-Filter Bar */}
           <div className="tag-filter-strip" aria-label="Filter by tag">
-            <span className="tag-filter-label">TAGS:</span>
+            <span className="tag-filter-label">TOPICS:</span>
             {allTags.map((tag) => {
               const active = selectedTag === tag;
               return (
@@ -698,6 +726,13 @@ export default function BlogShell() {
                         className={`sony-card-media visual-${article.art}`}
                         onClick={() => setSelectedArticle(article)}
                       >
+                        <img
+                          src={article.image}
+                          alt={article.title}
+                          className="card-media-img"
+                          loading="lazy"
+                        />
+                        <div className="card-media-scrim" aria-hidden="true" />
                         <span className="media-pill">{article.category}</span>
                         <span className="media-code">{article.artLabel}</span>
                       </div>
@@ -777,7 +812,7 @@ export default function BlogShell() {
                             className="sony-read-link"
                             onClick={() => setSelectedArticle(article)}
                           >
-                            Read <Icon name="arrow" size={14} />
+                            Know more <Icon name="arrow" size={14} />
                           </button>
                         </div>
                       </div>
@@ -804,13 +839,13 @@ export default function BlogShell() {
         onRefresh={() => setRefreshTick((t) => t + 1)}
       />
 
-      {/* EXPLORE BY DESK */}
+      {/* CAPABILITIES & COVERAGE DESKS */}
       <section className="sony-section" id="topics" aria-labelledby="topics-title">
         <div className="sony-container">
           <div className="sony-section-head">
             <div>
-              <p className="sony-kicker">COVERAGE WORLDS</p>
-              <h2 id="topics-title">Explore by Desk</h2>
+              <p className="sony-kicker">STRATEGIC CAPABILITIES</p>
+              <h2 id="topics-title">Explore by Domain</h2>
             </div>
             {selectedCategory !== "All" && (
               <button
@@ -818,7 +853,7 @@ export default function BlogShell() {
                 className="sony-btn-outline"
                 onClick={() => setSelectedCategory("All")}
               >
-                Show All Desks
+                Show All Domains
               </button>
             )}
           </div>
@@ -844,7 +879,7 @@ export default function BlogShell() {
                   <strong>{topic.name}</strong>
                   <p>{topic.description}</p>
                   <span className="desk-cta">
-                    {isSelected ? "Active Filter" : "Explore Desk →"}
+                    {isSelected ? "Active Filter" : "Explore Domain →"}
                   </span>
                 </button>
               );
@@ -856,7 +891,7 @@ export default function BlogShell() {
       {/* ABOUT THE AUTHOR & ENGINEERING EXPERIENCE */}
       <AuthorSection />
 
-      {/* READING LIST + PRESS SOURCES HUB */}
+      {/* READING LIST + CONNECTED INTELLIGENCE SOURCES */}
       <section className="sony-section sony-section-alt" id="bookmarks" aria-labelledby="bookmarks-title">
         <div className="sony-container sony-split-hub">
           <div>
@@ -936,7 +971,7 @@ export default function BlogShell() {
           <div id="sources">
             <div className="sony-section-head">
               <div>
-                <p className="sony-kicker">PRESS &amp; ASSET SOURCES</p>
+                <p className="sony-kicker">OPEN DATA &amp; PRESS SOURCES</p>
                 <h2>Connected Feeds</h2>
               </div>
             </div>
@@ -963,23 +998,23 @@ export default function BlogShell() {
         </div>
       </section>
 
-      {/* Sony-style Black Global Footer */}
-      <footer className="sony-footer">
+      {/* Infosys-Style Deep Navy Corporate Footer */}
+      <footer className="sony-footer infosys-footer">
         <div className="sony-container">
           <div className="sony-footer-top">
             <div className="sony-footer-brand">
               <span className="sony-wordmark">
-                STAGEVERGE<span className="wordmark-sub">.COM</span>
+                STAGEVERGE<span className="wordmark-sub">AI</span>
               </span>
               <p>
-                Global tech newsroom, AI dispatches, and engineering portfolio by Siva Veludurthi.
+                Navigate your AI next — global tech newsroom, AI insights, and engineering portfolio by Siva Veludurthi on stageverge.com.
               </p>
 
               <div className="footer-digest-box">
-                <p className="footer-digest-label">MORNING BRIEFING PREVIEW</p>
+                <p className="footer-digest-label">EXECUTIVE BRIEFING PREVIEW</p>
                 {digestSaved ? (
                   <p className="footer-digest-done">
-                    <Icon name="check" size={15} /> Preview saved locally in this session.
+                    <Icon name="check" size={15} /> Preference saved locally in this browser.
                   </p>
                 ) : (
                   <form className="footer-digest-form" onSubmit={handleDigestSubmit}>
@@ -999,29 +1034,29 @@ export default function BlogShell() {
 
             <div className="sony-footer-cols">
               <div>
-                <h3>StageVerge</h3>
+                <h3>AI &amp; Insights</h3>
                 <ul>
-                  <li><a href="#editorial">The Latest</a></li>
-                  <li><a href="#wire">Press Wire</a></li>
-                  <li><a href="#topics">Coverage Desks</a></li>
-                  <li><a href="#author">About Author</a></li>
+                  <li><a href="#ai-studio">StageVerge AI Core</a></li>
+                  <li><a href="#editorial">Latest Dispatches</a></li>
+                  <li><a href="#wire">Live Press Wire</a></li>
+                  <li><a href="#topics">Capabilities</a></li>
                 </ul>
               </div>
               <div>
-                <h3>Author &amp; Work</h3>
+                <h3>Author &amp; Links</h3>
                 <ul>
+                  <li><a href="#author">Siva Veludurthi</a></li>
                   <li><a href="https://github.com/sivamohanbabu" target="_blank" rel="noopener noreferrer">GitHub (@sivamohanbabu)</a></li>
                   <li><a href="https://sattjiva.com" target="_blank" rel="noopener noreferrer">sattjiva.com</a></li>
                   <li><a href="https://stageverge.com" target="_blank" rel="noopener noreferrer">stageverge.com</a></li>
-                  <li><a href="#bookmarks">Reading List</a></li>
                 </ul>
               </div>
               <div>
-                <h3>Companion</h3>
+                <h3>Copilot &amp; Tools</h3>
                 <ul>
                   <li>
                     <button type="button" onClick={() => setBriefOpen(true)}>
-                      Local AI News Brief
+                      Ask StageVerge AI
                     </button>
                   </li>
                   <li>
@@ -1029,15 +1064,15 @@ export default function BlogShell() {
                       Sync Live Wire
                     </button>
                   </li>
-                  <li><a href="#top">Back to Top</a></li>
+                  <li><a href="#bookmarks">Reading List</a></li>
                 </ul>
               </div>
             </div>
           </div>
 
           <div className="sony-footer-bottom">
-            <span>© 2026 StageVerge (stageverge.com) · Siva Veludurthi</span>
-            <span>Static Next.js Export · Local-First AI &amp; Browser Bookmarks</span>
+            <span>© 2026 StageVerge (stageverge.com) · Navigate Your AI Next</span>
+            <span>Static Next.js Export · Local-First AI Copilot &amp; Browser Preferences</span>
           </div>
         </div>
       </footer>
@@ -1064,6 +1099,7 @@ export default function BlogShell() {
         open={briefOpen}
         onOpenChange={setBriefOpen}
         newsContext={newsContext}
+        instantBriefText={instantBriefText}
       />
     </div>
   );
