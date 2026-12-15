@@ -303,48 +303,31 @@ export default function BlogShell() {
 
   const newsContext = useMemo(() => {
     const headlineLines = stories
-      .slice(0, 15)
-      .map(
-        (s, i) =>
-          `${i + 1}. [${s.category} | ${s.provider}] ${s.title} (${s.source}) — ${s.summary}`,
-      )
+      .slice(0, 8)
+      .map((s, i) => `${i + 1}. [${s.category} · ${s.provider}] ${s.title}`)
       .join("\n");
     const editorialLines = EDITORIAL_ARTICLES.map(
-      (a) =>
-        `- [${a.category}] "${a.title}" (${a.publishedAt}, ${a.readTime}): ${a.excerpt} Key takeaways: ${a.takeaways.join(" | ")}`,
+      (a) => `- [${a.category}] "${a.title}": ${a.excerpt}`,
     ).join("\n");
-    const experienceLines = AUTHOR_PROFILE.experienceHighlights
-      .map((item) => `- ${item.period} — ${item.title}: ${item.detail}`)
-      .join("\n");
     const projectLines = AUTHOR_PROFILE.projects
-      .map(
-        (p) =>
-          `- ${p.name} [${p.track} · ${p.highlight}] (${p.stack.join(", ")}): ${p.summary} (${p.url})`,
-      )
+      .map((p) => `- ${p.name} (${p.track}): ${p.summary}`)
       .join("\n");
     const authorLines = [
-      `Creator: ${AUTHOR_PROFILE.name} (@${AUTHOR_PROFILE.handle}) — ${AUTHOR_PROFILE.role} in ${AUTHOR_PROFILE.location}.`,
-      `Bio: ${AUTHOR_PROFILE.bio}`,
-      `Core Stack: ${AUTHOR_PROFILE.skills.join(", ")}.`,
-      `Sites: ${AUTHOR_PROFILE.stagevergeUrl}, ${AUTHOR_PROFILE.website}, ${AUTHOR_PROFILE.githubUrl}.`,
-      `Experience & Training Highlights:\n${experienceLines}`,
-      `Featured Projects:\n${projectLines}`,
+      `${AUTHOR_PROFILE.name} (@${AUTHOR_PROFILE.handle}) — ${AUTHOR_PROFILE.role} in ${AUTHOR_PROFILE.location}. ${AUTHOR_PROFILE.bio}`,
+      `Projects & Training:\n${projectLines}`,
     ].join("\n");
 
-    return `STAGEVERGE LIVE NEWS WIRE:\n${headlineLines}\n\nSTAGEVERGE EDITORIAL DISPATCHES:\n${editorialLines}\n\nAUTHOR KNOWLEDGE BASE:\n${authorLines}`;
+    return `LIVE WIRE:\n${headlineLines}\n\nDISPATCHES:\n${editorialLines}\n\nAUTHOR:\n${authorLines}`;
   }, [stories]);
 
   const instantBriefText = useMemo(() => {
     const first = stories[0];
     const second = stories[1];
     if (!first) {
-      return `StageVerge's featured dispatch "${EDITORIAL_ARTICLES[0].title}" is ready below alongside ${EDITORIAL_ARTICLES.length} technical dispatches.`;
+      return `Featured dispatch: "${EDITORIAL_ARTICLES[0].title}".`;
     }
-    const secondText = second ? ` and "${second.title}" (${second.provider})` : "";
-    return (
-      `Today's ${wireLive ? "Live Wire" : "Wire Digest"} (${stories.length} stories) leads with "${first.title}" (${first.provider})${secondText}. ` +
-      `On the editorial desk, "${EDITORIAL_ARTICLES[0].title}" breaks down local-first developer workflows.`
-    );
+    const secondText = second ? ` and "${second.title}"` : "";
+    return `${wireLive ? "Live Wire" : "Wire Digest"} leads with "${first.title}" (${first.provider})${secondText}, plus "${EDITORIAL_ARTICLES[0].title}".`;
   }, [stories, wireLive]);
 
   function handleDigestSubmit(event: FormEvent) {

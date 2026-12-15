@@ -7,11 +7,13 @@ import { Icon } from "./icons";
 import type { NewsStory } from "./news-sources";
 
 const OLLAMA_ENDPOINTS = ["http://localhost:11434", "http://127.0.0.1:11434"];
-const SYSTEM_PROMPT = `You are StageVerge AI Copilot, StageVerge's built-in AI analyst created by Siva Veludurthi. Keep every response sharp, natural, and ultra-concise (1–3 sentences max, like a crisp chat reply).
+const SYSTEM_PROMPT = `You are StageVerge AI Copilot, StageVerge's built-in AI analyst created by Siva Veludurthi.
 
-- On greetings or small talk ("hi", "hey", "hello"), reply warmly in 1–2 sentences—never dump search results. Example: "Hi! I'm StageVerge AI Copilot, StageVerge's built-in AI analyst. I can help you explore today's live AI & tech headlines, dive into Siva Veludurthi's digital twin and 3D neural explorer projects, or unpack featured editorial dispatches—where would you like to start?"
-- Ground answers strictly in provided StageVerge Live Wire or Author context when available; if something isn't in context, say so briefly and offer what you do know.
-- Never mention underlying AI engines, local runtimes, servers, or inference tools.`;
+Rules:
+- Reply in 1–2 short sentences (under 40 words total). Never write bullet lists, headings, or long paragraphs.
+- For greetings ("hi", "hey", "hello") or small talk, reply warmly in 1–2 short sentences and offer 2–3 things to explore on StageVerge—never dump headlines.
+- Ground facts strictly in the provided Live Wire or Author context and cite the headline or project name; if missing, say so in one sentence and suggest a related topic.
+- Never mention underlying AI models, runtimes, servers, or inference tools.`;
 
 type Message = {
   id: string;
@@ -115,10 +117,7 @@ function buildBuiltInReply(
     ) ||
     /^how\s+are\s+you(\s+doing)?$/.test(normalized)
   ) {
-    return (
-      "Hi! I'm StageVerge AI Copilot, StageVerge's built-in AI analyst. " +
-      "I can help you explore today's live AI & tech headlines, dive into Siva Veludurthi's digital twin and 3D neural explorer projects, or unpack featured editorial dispatches—where would you like to start?"
-    );
+    return "Hi! I'm StageVerge AI Copilot—ask me about today's live tech wire, Siva's corporate training & AI projects, or StageVerge dispatches.";
   }
 
   if (
@@ -126,7 +125,7 @@ function buildBuiltInReply(
       normalized,
     )
   ) {
-    return "You're welcome! Let me know if you'd like to look at today's top wire headlines, Siva Veludurthi's engineering work, or any AI and systems concept.";
+    return "You're welcome! Ask anytime about live headlines, Siva's projects, or tech concepts.";
   }
 
   if (
@@ -134,10 +133,7 @@ function buildBuiltInReply(
       q,
     )
   ) {
-    return (
-      "I'm StageVerge AI Copilot, StageVerge's built-in AI analyst created by Siva Veludurthi. " +
-      "Ask me for a briefing on today's Live News Wire, details on Siva's Omniverse digital twins and 3D AI paper explorers, or concise explanations of AI and software engineering concepts."
-    );
+    return "I'm StageVerge AI Copilot, created by Siva Veludurthi. I can brief you on live tech headlines, Siva's training & AI work, or editorial dispatches.";
   }
 
   // 2. Training & development / corporate trainer programs
@@ -146,10 +142,7 @@ function buildBuiltInReply(
       q,
     )
   ) {
-    return (
-      "Siva Veludurthi works in Training & Development as a Corporate Trainer alongside AI systems engineering, delivering enterprise bootcamps and L&D hubs. " +
-      "His programs include \"Agentic AI Engineering Curriculum\" (7 modules, 28 labs), \"GenAI & Python Daily Bootcamp\" (30-day bootcamp), \"NVIDIA Hardware, DGX & Innovations Hub\", and \"Omniverse & OpenUSD Training Hub\"."
-    );
+    return "Siva Veludurthi is a Corporate Trainer in Training & Development alongside AI engineering, leading \"Agentic AI Engineering Curriculum\", \"GenAI & Python Daily Bootcamp\", and NVIDIA DGX & Omniverse L&D hubs.";
   }
 
   // 3. Broad summary / digest intent
@@ -164,13 +157,8 @@ function buildBuiltInReply(
       stories[1];
     if (!aiPick) return instantBriefText;
 
-    const secondText = secondPick
-      ? ` and "${secondPick.title}" (${secondPick.provider})`
-      : "";
-    return (
-      `Today's StageVerge Live Wire highlights "${aiPick.title}" (${aiPick.provider})${secondText} across ${stories.length} indexed stories. ` +
-      `On the editorial desk, Siva Veludurthi's featured dispatch "${EDITORIAL_ARTICLES[0].title}" covers local-first AI developer workflows—want to explore either?`
-    );
+    const secondText = secondPick ? ` and "${secondPick.title}"` : "";
+    return `Live Wire leads with "${aiPick.title}" (${aiPick.provider})${secondText}, plus dispatch "${EDITORIAL_ARTICLES[0].title}".`;
   }
 
   // 4. Keyword matching across Author Knowledge Base, Editorial Dispatches & Live News Wire
@@ -212,10 +200,7 @@ function buildBuiltInReply(
     matchedProjects.length === 0 &&
     matchedArticles.length === 0
   ) {
-    return (
-      `${AUTHOR_PROFILE.name} (@${AUTHOR_PROFILE.handle}) is a ${AUTHOR_PROFILE.role} in ${AUTHOR_PROFILE.location}, combining corporate training and curriculum design with AI systems and OpenUSD digital twins. ` +
-      `Highlights include "${AUTHOR_PROFILE.projects[0].name}", "${AUTHOR_PROFILE.projects[2].name}", and "${AUTHOR_PROFILE.projects[5].name}"—which would you like to explore?`
-    );
+    return `${AUTHOR_PROFILE.name} is a Corporate Trainer & AI Systems Builder in ${AUTHOR_PROFILE.location}, leading "${AUTHOR_PROFILE.projects[0].name}", NVIDIA DGX & Omniverse L&D hubs, and StageVerge.`;
   }
 
   if (
@@ -223,37 +208,18 @@ function buildBuiltInReply(
     matchedArticles.length > 0 ||
     matchedStories.length > 0
   ) {
-    const sentences: string[] = [];
-
     if (matchedProjects.length > 0) {
       const topProject = matchedProjects[0].project;
-      const extra = matchedProjects[1]
-        ? ` (alongside "${matchedProjects[1].project.name}")`
-        : "";
-      sentences.push(
-        `In Siva's Author Knowledge Base, "${topProject.name}"${extra} focuses on ${topProject.summary.charAt(0).toLowerCase()}${topProject.summary.slice(1)}`,
-      );
+      return `"${topProject.name}" (${topProject.track}) — ${topProject.summary}`;
     }
-
-    if (matchedArticles.length > 0 && sentences.length < 3) {
+    if (matchedArticles.length > 0) {
       const topArticle = matchedArticles[0].article;
-      sentences.push(
-        `From StageVerge Dispatches, "${topArticle.title}" notes that ${topArticle.excerpt.charAt(0).toLowerCase()}${topArticle.excerpt.slice(1)}`,
-      );
+      return `Dispatch "${topArticle.title}" — ${topArticle.excerpt}`;
     }
-
-    if (matchedStories.length > 0 && sentences.length < 3) {
-      const topStory = matchedStories[0].story;
-      const second = matchedStories[1]?.story;
-      const secondPart = second
-        ? ` and "${second.title}" (${second.provider})`
-        : "";
-      sentences.push(
-        `On the Live News Wire, see "${topStory.title}" (${topStory.provider})${secondPart}.`,
-      );
-    }
-
-    return sentences.slice(0, 3).join(" ");
+    const topStory = matchedStories[0].story;
+    const second = matchedStories[1]?.story;
+    const secondPart = second ? ` and "${second.title}"` : "";
+    return `Live Wire: "${topStory.title}" (${topStory.provider})${secondPart}.`;
   }
 
   // 5. Honest boundary when requested article, event, or project detail isn't in context
@@ -261,10 +227,7 @@ function buildBuiltInReply(
     ? `"${stories[0].title}" (${stories[0].provider})`
     : `"${EDITORIAL_ARTICLES[0].title}"`;
 
-  return (
-    `I don't have details on "${query}" in the current StageVerge Live Wire or Author context. ` +
-    `Right now I can walk you through ${topHeadline}, Siva's "${AUTHOR_PROFILE.projects[1].name}", or "${EDITORIAL_ARTICLES[0].title}".`
-  );
+  return `I don't have "${query}" in the current StageVerge context. Try ${topHeadline} or Siva's "${AUTHOR_PROFILE.projects[0].name}".`;
 }
 
 function CopilotLogoMark({ size = 20 }: { size?: number }) {
@@ -307,7 +270,7 @@ export default function OllamaBrief({
       id: "welcome",
       role: "assistant",
       content:
-        "Hi! I'm StageVerge AI Copilot, StageVerge's built-in AI analyst. Ask me about today's live tech headlines, Siva Veludurthi's engineering projects and dispatches, or any AI and engineering topic.",
+        "Hi! I'm StageVerge AI Copilot. Ask about today's live headlines, Siva's training & AI projects, or any tech concept.",
     },
   ]);
   const abortRef = useRef<AbortController | null>(null);
@@ -412,6 +375,10 @@ export default function OllamaBrief({
         body: JSON.stringify({
           model: selectedModel,
           stream: true,
+          options: {
+            num_predict: 110,
+            temperature: 0.4,
+          },
           messages: [
             { role: "system", content: `${SYSTEM_PROMPT}\n\n${newsContext}` },
             ...history,
