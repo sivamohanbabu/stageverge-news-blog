@@ -1,5 +1,6 @@
 export type ExperienceTrack =
   | "All"
+  | "Training & Corporate L&D"
   | "AI & 3D Explorers"
   | "Omniverse & Digital Twins"
   | "Full-Stack & Cloud";
@@ -18,20 +19,24 @@ export const AUTHOR_PROFILE = {
   name: "Siva Veludurthi",
   handle: "sivamohanbabu",
   initials: "SV",
-  role: "Software Engineer & AI Systems Builder",
+  role: "Training & Development · Corporate Trainer · AI Systems Builder",
   location: "Hyderabad, India",
-  bio: "Software engineer building across interactive AI architecture explorers, NVIDIA Omniverse / OpenUSD datacenter digital twins, and full-stack Next.js & Python web platforms.",
+  bio: "Working in Training & Development and Corporate Training alongside AI systems & software engineering—delivering enterprise bootcamps, NVIDIA DGX & Omniverse enablement hubs, interactive 3D AI explorers, and Next.js & Python platforms.",
   website: "https://sattjiva.com",
   stagevergeUrl: "https://stageverge.com",
   githubUrl: "https://github.com/sivamohanbabu",
   image: "/images/author-workspace.jpg",
   tracks: [
     "All",
+    "Training & Corporate L&D",
     "AI & 3D Explorers",
     "Omniverse & Digital Twins",
     "Full-Stack & Cloud",
   ] as ExperienceTrack[],
   skills: [
+    "Corporate Training",
+    "Curriculum Design",
+    "L&D Enablement",
     "TypeScript",
     "Next.js",
     "React",
@@ -44,6 +49,12 @@ export const AUTHOR_PROFILE = {
     "Kubernetes",
   ],
   experienceHighlights: [
+    {
+      period: "Training & Development · Corporate Trainer",
+      title: "Corporate Training, Technical Curricula & Enablement Hubs",
+      detail:
+        "Designs and delivers corporate technical training and hands-on L&D programs—including a 7-module Agentic AI curriculum, a 30-day GenAI & Python bootcamp, and interactive NVIDIA DGX & Omniverse L&D portals.",
+    },
     {
       period: "AI & Multimodal Systems",
       title: "Interactive 3D Paper & Model Architecture Explorers",
@@ -64,6 +75,46 @@ export const AUTHOR_PROFILE = {
     },
   ],
   projects: [
+    {
+      name: "Agentic AI Engineering Curriculum",
+      repo: "agentic-ai-gemini-curriculum",
+      track: "Training & Corporate L&D",
+      summary:
+        "All-paces, 7-module (28-lab) hands-on corporate training curriculum covering Google Gemini, NVIDIA NeMo Retriever, RAGAS evaluation, and agentic workflows.",
+      stack: ["Corporate Training", "Curriculum Design", "Python"],
+      url: "https://github.com/sivamohanbabu/agentic-ai-gemini-curriculum",
+      highlight: "7 Modules · 28 Labs",
+    },
+    {
+      name: "GenAI & Python Daily Bootcamp",
+      repo: "python-ai-daily-bootcamp",
+      track: "Training & Corporate L&D",
+      summary:
+        "30-day code-first Generative AI & Python engineering bootcamp pairing daily live builds and starter labs with landmark AI research papers.",
+      stack: ["Corporate Training", "Curriculum Design", "Python"],
+      url: "https://github.com/sivamohanbabu/python-ai-daily-bootcamp",
+      highlight: "30-Day Bootcamp",
+    },
+    {
+      name: "NVIDIA Hardware, DGX & Innovations Hub",
+      repo: "nvidia-hardware-dgx-training-hub",
+      track: "Training & Corporate L&D",
+      summary:
+        "Interactive Training & Development Specialist portal covering 7 NVIDIA chip families, 11 DGX systems, system finder tools, and L&D knowledge-check quizzes.",
+      stack: ["L&D Enablement", "Corporate Training"],
+      url: "https://github.com/sivamohanbabu/nvidia-hardware-dgx-training-hub",
+      highlight: "L&D Training Hub",
+    },
+    {
+      name: "Omniverse & OpenUSD Training Hub",
+      repo: "omniverse-research-projects-hub",
+      track: "Training & Corporate L&D",
+      summary:
+        "Role-based training & certification portal for Students, Faculty, SMEs, and Enterprise L&D teams across OpenUSD, Isaac Sim, and Physical AI.",
+      stack: ["L&D Enablement", "OpenUSD", "NVIDIA Isaac Sim"],
+      url: "https://github.com/sivamohanbabu/omniverse-research-projects-hub",
+      highlight: "Enterprise L&D",
+    },
     {
       name: "StageVerge Pulse",
       repo: "stageverge-news-blog",

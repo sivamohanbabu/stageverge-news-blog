@@ -140,15 +140,15 @@ function buildBuiltInReply(
     );
   }
 
-  // 2. Training programs & hubs
+  // 2. Training & development / corporate trainer programs
   if (
-    /\b(training|program|programs|bootcamp|curriculum|course|courses|workshop|workshops)\b/.test(
+    /\b(training|trainer|corporate|l&d|enablement|program|programs|bootcamp|curriculum|course|courses|workshop|workshops)\b/.test(
       q,
     )
   ) {
     return (
-      "Siva Veludurthi builds hardware and NVIDIA Omniverse training hubs alongside DGX Spark & Isaac Sim 6.2.0 digital twins, plus 6 interactive 3D paper explorers (\"LLaVA & Vision-Language 3D Explorers\") for Transformer, ViT, CLIP, SigLIP, BLIP-2, and LLaVA. " +
-      "Specific schedules or external program details aren't in the current StageVerge context, though I can share more on \"DGX Spark Isaac Datacenter Quickstart\" or \"DC Power & Thermal Twin\"."
+      "Siva Veludurthi works in Training & Development as a Corporate Trainer alongside AI systems engineering, delivering enterprise bootcamps and L&D hubs. " +
+      "His programs include \"Agentic AI Engineering Curriculum\" (7 modules, 28 labs), \"GenAI & Python Daily Bootcamp\" (30-day bootcamp), \"NVIDIA Hardware, DGX & Innovations Hub\", and \"Omniverse & OpenUSD Training Hub\"."
     );
   }
 
@@ -213,8 +213,8 @@ function buildBuiltInReply(
     matchedArticles.length === 0
   ) {
     return (
-      `${AUTHOR_PROFILE.name} (@${AUTHOR_PROFILE.handle}) is a ${AUTHOR_PROFILE.role} in ${AUTHOR_PROFILE.location} building across 3D AI paper explorers, NVIDIA Omniverse / OpenUSD datacenter twins, and Next.js & Python platforms. ` +
-      `Notable projects include "${AUTHOR_PROFILE.projects[1].name}", "${AUTHOR_PROFILE.projects[2].name}", and "${AUTHOR_PROFILE.projects[3].name}"—which one would you like to explore?`
+      `${AUTHOR_PROFILE.name} (@${AUTHOR_PROFILE.handle}) is a ${AUTHOR_PROFILE.role} in ${AUTHOR_PROFILE.location}, combining corporate training and curriculum design with AI systems and OpenUSD digital twins. ` +
+      `Highlights include "${AUTHOR_PROFILE.projects[0].name}", "${AUTHOR_PROFILE.projects[2].name}", and "${AUTHOR_PROFILE.projects[5].name}"—which would you like to explore?`
     );
   }
 
