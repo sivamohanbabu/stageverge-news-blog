@@ -335,17 +335,16 @@ export default function BlogShell() {
   }, [stories]);
 
   const instantBriefText = useMemo(() => {
-    const topThree = stories.slice(0, 3);
-    const lines = topThree.map(
-      (s, i) => `${i + 1}. [${s.category}] ${s.title} (${s.provider} · ${s.source})`,
+    const first = stories[0];
+    const second = stories[1];
+    if (!first) {
+      return `StageVerge's featured dispatch "${EDITORIAL_ARTICLES[0].title}" is ready below alongside ${EDITORIAL_ARTICLES.length} technical dispatches.`;
+    }
+    const secondText = second ? ` and "${second.title}" (${second.provider})` : "";
+    return (
+      `Today's ${wireLive ? "Live Wire" : "Wire Digest"} (${stories.length} stories) leads with "${first.title}" (${first.provider})${secondText}. ` +
+      `On the editorial desk, "${EDITORIAL_ARTICLES[0].title}" breaks down local-first developer workflows.`
     );
-    return [
-      `Executive Brief (${wireLive ? "Live Wire" : "Sample Digest"} · ${stories.length} stories indexed):`,
-      "",
-      ...lines,
-      "",
-      `Top Insights: ${EDITORIAL_ARTICLES[0].title} — plus ${EDITORIAL_ARTICLES.length} technical dispatches ready below.`,
-    ].join("\n");
   }, [stories, wireLive]);
 
   function handleDigestSubmit(event: FormEvent) {
@@ -463,6 +462,16 @@ export default function BlogShell() {
 
         {menuOpen && (
           <nav className="sony-mobile-drawer" aria-label="Mobile navigation">
+            <label className="mobile-drawer-search">
+              <Icon name="search" size={15} />
+              <input
+                type="search"
+                placeholder="Search AI dispatches & live wire..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                aria-label="Search AI insights and news"
+              />
+            </label>
             {navLinks.map((link) => (
               <a
                 key={link.id}
@@ -472,6 +481,17 @@ export default function BlogShell() {
                 {link.label}
               </a>
             ))}
+            <button
+              type="button"
+              className="mobile-drawer-ai-btn"
+              onClick={() => {
+                setMenuOpen(false);
+                setBriefOpen(true);
+              }}
+            >
+              <Icon name="spark" size={15} />
+              Ask StageVerge AI Copilot
+            </button>
           </nav>
         )}
       </header>

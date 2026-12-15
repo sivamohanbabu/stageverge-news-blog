@@ -7,19 +7,11 @@ import { Icon } from "./icons";
 import type { NewsStory } from "./news-sources";
 
 const OLLAMA_ENDPOINTS = ["http://localhost:11434", "http://127.0.0.1:11434"];
-const SYSTEM_PROMPT = `You are StageVerge AI Copilot, the built-in AI analyst for StageVerge (created by Siva Veludurthi).
+const SYSTEM_PROMPT = `You are StageVerge AI Copilot, StageVerge's built-in AI analyst created by Siva Veludurthi. Keep every response sharp, natural, and ultra-concise (1–3 sentences max, like a crisp chat reply).
 
-Your role is to have natural, helpful, and concise conversations with visitors about:
-1. Today's live technology and AI news wire headlines.
-2. Siva Veludurthi's engineering work, projects, training programs, and writing.
-3. General AI, software engineering, and tech concepts.
-
-Conversation & Grounding Rules:
-- Identity: Always speak as StageVerge AI Copilot, StageVerge's built-in AI analyst. Never mention underlying model engines, local runtimes, servers, or technical inference tools.
-- Conversational turns: When a user greets you ("hi", "hey", "hello"), thanks you, or makes small talk, reply warmly and naturally in 1–2 sentences and offer 2–3 specific things you can help them explore on StageVerge. Do NOT dump search results for greetings.
-- Grounded answers: When context from StageVerge's Live News Wire or Author Knowledge Base is provided below, use it accurately and cite the headline or project name.
-- Honest boundaries: If the user asks about a specific StageVerge article, event, or project detail that is not in the provided context, say so clearly instead of guessing, and offer related topics you do have.
-- Style: Direct, approachable, and sharp—avoid robotic filler or repetitive disclaimers.`;
+- On greetings or small talk ("hi", "hey", "hello"), reply warmly in 1–2 sentences—never dump search results. Example: "Hi! I'm StageVerge AI Copilot, StageVerge's built-in AI analyst. I can help you explore today's live AI & tech headlines, dive into Siva Veludurthi's digital twin and 3D neural explorer projects, or unpack featured editorial dispatches—where would you like to start?"
+- Ground answers strictly in provided StageVerge Live Wire or Author context when available; if something isn't in context, say so briefly and offer what you do know.
+- Never mention underlying AI engines, local runtimes, servers, or inference tools.`;
 
 type Message = {
   id: string;
@@ -154,11 +146,10 @@ function buildBuiltInReply(
       q,
     )
   ) {
-    return [
-      "In StageVerge's Author Knowledge Base, Siva Veludurthi builds hardware and NVIDIA Omniverse training hubs alongside multi-rack DGX Spark & Isaac Sim 6.2.0 digital twin workflows, plus interactive 3D paper explorers (\"LLaVA & Vision-Language 3D Explorers\") for learning Transformer, ViT, CLIP, SigLIP, BLIP-2, and LLaVA architectures.",
-      "",
-      "Specific schedules, syllabi, or external program details beyond that aren't in the current StageVerge context—if you'd like, I can walk through his \"DGX Spark Isaac Datacenter Quickstart\" or \"DC Power & Thermal Twin\" projects instead.",
-    ].join("\n");
+    return (
+      "Siva Veludurthi builds hardware and NVIDIA Omniverse training hubs alongside DGX Spark & Isaac Sim 6.2.0 digital twins, plus 6 interactive 3D paper explorers (\"LLaVA & Vision-Language 3D Explorers\") for Transformer, ViT, CLIP, SigLIP, BLIP-2, and LLaVA. " +
+      "Specific schedules or external program details aren't in the current StageVerge context, though I can share more on \"DGX Spark Isaac Datacenter Quickstart\" or \"DC Power & Thermal Twin\"."
+    );
   }
 
   // 3. Broad summary / digest intent
@@ -167,23 +158,19 @@ function buildBuiltInReply(
       q,
     )
   ) {
-    const aiStories = stories.filter((s) => s.category === "AI & ML").slice(0, 2);
-    const otherStories = stories
-      .filter((s) => s.category !== "AI & ML")
-      .slice(0, 2);
-    const picks = [...aiStories, ...otherStories];
-    if (picks.length === 0) return instantBriefText;
+    const aiPick = stories.find((s) => s.category === "AI & ML") ?? stories[0];
+    const secondPick =
+      stories.find((s) => s.id !== aiPick?.id && s.category !== "AI & ML") ??
+      stories[1];
+    if (!aiPick) return instantBriefText;
 
-    return [
-      `Here is today's StageVerge Wire Briefing (${stories.length} stories indexed):`,
-      "",
-      ...picks.map(
-        (s, idx) =>
-          `${idx + 1}. "${s.title}" [${s.category}] — ${s.provider} (${s.source})`,
-      ),
-      "",
-      `Featured Editorial Dispatch: "${EDITORIAL_ARTICLES[0].title}" — ${EDITORIAL_ARTICLES[0].excerpt}`,
-    ].join("\n");
+    const secondText = secondPick
+      ? ` and "${secondPick.title}" (${secondPick.provider})`
+      : "";
+    return (
+      `Today's StageVerge Live Wire highlights "${aiPick.title}" (${aiPick.provider})${secondText} across ${stories.length} indexed stories. ` +
+      `On the editorial desk, Siva Veludurthi's featured dispatch "${EDITORIAL_ARTICLES[0].title}" covers local-first AI developer workflows—want to explore either?`
+    );
   }
 
   // 4. Keyword matching across Author Knowledge Base, Editorial Dispatches & Live News Wire
@@ -198,7 +185,7 @@ function buildBuiltInReply(
     })
     .filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score)
-    .slice(0, 3);
+    .slice(0, 2);
 
   const matchedStories = stories
     .map((story) => {
@@ -207,7 +194,7 @@ function buildBuiltInReply(
     })
     .filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score)
-    .slice(0, 3);
+    .slice(0, 2);
 
   const matchedArticles = EDITORIAL_ARTICLES.map((article) => {
     const haystack = `${article.title} ${article.subtitle} ${article.excerpt} ${article.category} ${article.tags.join(" ")} ${article.takeaways.join(" ")}`;
@@ -225,16 +212,10 @@ function buildBuiltInReply(
     matchedProjects.length === 0 &&
     matchedArticles.length === 0
   ) {
-    const projectLines = AUTHOR_PROFILE.projects
-      .slice(0, 4)
-      .map((p) => `• ${p.name} (${p.track}): ${p.summary}`)
-      .join("\n");
-    return [
-      `${AUTHOR_PROFILE.name} (@${AUTHOR_PROFILE.handle}) is a ${AUTHOR_PROFILE.role} based in ${AUTHOR_PROFILE.location}. ${AUTHOR_PROFILE.bio}`,
-      "",
-      "Highlighted Engineering Projects:",
-      projectLines,
-    ].join("\n");
+    return (
+      `${AUTHOR_PROFILE.name} (@${AUTHOR_PROFILE.handle}) is a ${AUTHOR_PROFILE.role} in ${AUTHOR_PROFILE.location} building across 3D AI paper explorers, NVIDIA Omniverse / OpenUSD datacenter twins, and Next.js & Python platforms. ` +
+      `Notable projects include "${AUTHOR_PROFILE.projects[1].name}", "${AUTHOR_PROFILE.projects[2].name}", and "${AUTHOR_PROFILE.projects[3].name}"—which one would you like to explore?`
+    );
   }
 
   if (
@@ -242,57 +223,48 @@ function buildBuiltInReply(
     matchedArticles.length > 0 ||
     matchedStories.length > 0
   ) {
-    const parts: string[] = [];
+    const sentences: string[] = [];
 
     if (matchedProjects.length > 0) {
-      parts.push("Author Knowledge Base:");
-      matchedProjects.forEach(({ project }) => {
-        parts.push(
-          `• ${project.name} (${project.track} · ${project.stack.join(", ")}) — ${project.summary}`,
-        );
-      });
+      const topProject = matchedProjects[0].project;
+      const extra = matchedProjects[1]
+        ? ` (alongside "${matchedProjects[1].project.name}")`
+        : "";
+      sentences.push(
+        `In Siva's Author Knowledge Base, "${topProject.name}"${extra} focuses on ${topProject.summary.charAt(0).toLowerCase()}${topProject.summary.slice(1)}`,
+      );
     }
 
-    if (matchedArticles.length > 0) {
-      if (parts.length > 0) parts.push("");
-      parts.push("Editorial Dispatches:");
-      matchedArticles.forEach(({ article }) => {
-        parts.push(`• "${article.title}" (${article.category}) — ${article.excerpt}`);
-      });
+    if (matchedArticles.length > 0 && sentences.length < 3) {
+      const topArticle = matchedArticles[0].article;
+      sentences.push(
+        `From StageVerge Dispatches, "${topArticle.title}" notes that ${topArticle.excerpt.charAt(0).toLowerCase()}${topArticle.excerpt.slice(1)}`,
+      );
     }
 
-    if (matchedStories.length > 0) {
-      if (parts.length > 0) parts.push("");
-      parts.push("Live News Wire:");
-      matchedStories.forEach(({ story }) => {
-        parts.push(
-          `• "${story.title}" [${story.category}] — ${story.provider} (${story.source})`,
-        );
-      });
+    if (matchedStories.length > 0 && sentences.length < 3) {
+      const topStory = matchedStories[0].story;
+      const second = matchedStories[1]?.story;
+      const secondPart = second
+        ? ` and "${second.title}" (${second.provider})`
+        : "";
+      sentences.push(
+        `On the Live News Wire, see "${topStory.title}" (${topStory.provider})${secondPart}.`,
+      );
     }
 
-    return parts.join("\n");
+    return sentences.slice(0, 3).join(" ");
   }
 
   // 5. Honest boundary when requested article, event, or project detail isn't in context
   const topHeadline = stories[0]
     ? `"${stories[0].title}" (${stories[0].provider})`
-    : null;
-  const related = [
-    topHeadline ? `Live News Wire: ${topHeadline}` : null,
-    `Featured Dispatch: "${EDITORIAL_ARTICLES[0].title}"`,
-    `Author Project: ${AUTHOR_PROFILE.projects[1].name} (${AUTHOR_PROFILE.projects[1].track})`,
-  ]
-    .filter(Boolean)
-    .map((line) => `• ${line}`)
-    .join("\n");
+    : `"${EDITORIAL_ARTICLES[0].title}"`;
 
-  return [
-    `I don't have details on "${query}" in the current StageVerge Live News Wire or Author Knowledge Base.`,
-    "",
-    "Here are a few related topics I can walk you through right now:",
-    related,
-  ].join("\n");
+  return (
+    `I don't have details on "${query}" in the current StageVerge Live Wire or Author context. ` +
+    `Right now I can walk you through ${topHeadline}, Siva's "${AUTHOR_PROFILE.projects[1].name}", or "${EDITORIAL_ARTICLES[0].title}".`
+  );
 }
 
 function CopilotLogoMark({ size = 20 }: { size?: number }) {

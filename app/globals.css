@@ -22,7 +22,6 @@
 }
 
 html {
-  min-width: 340px;
   scroll-behavior: smooth;
   scroll-padding-top: 76px;
 }
@@ -67,6 +66,7 @@ select:focus-visible {
 
 .sony-shell {
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 .sony-container {
@@ -377,10 +377,55 @@ select:focus-visible {
 }
 
 .sony-mobile-drawer a {
-  padding: 10px 0;
+  padding: 12px 0;
   border-bottom: 1px solid #1b1d25;
   color: #e2e4eb;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.mobile-drawer-search {
+  display: flex;
+  height: 42px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 0 12px;
+  border: 1px solid #2b2f3d;
+  border-radius: 6px;
+  background: #141824;
+  color: #93a7c8;
+}
+
+.mobile-drawer-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.mobile-drawer-search input::placeholder {
+  color: #7d89a0;
+}
+
+.mobile-drawer-ai-btn {
+  display: inline-flex;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #007cc3 0%, #5b4bff 100%);
+  color: #ffffff;
   font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 /* Breadcrumb & Edition Bar */
@@ -3150,8 +3195,8 @@ select:focus-visible {
 @media (max-width: 860px) {
   .sony-container,
   .sony-header-inner {
-    padding-left: 18px;
-    padding-right: 18px;
+    padding-left: 16px;
+    padding-right: 16px;
   }
 
   .sony-nav,
@@ -3167,12 +3212,24 @@ select:focus-visible {
 
   .sony-mobile-trigger {
     display: grid;
+    width: 40px;
+    height: 40px;
   }
 
   .sony-hero-grid,
   .article-reader-grid,
   .press-row {
     grid-template-columns: 1fr;
+  }
+
+  .sony-hero-grid {
+    gap: 24px;
+    padding-top: 34px;
+    padding-bottom: 34px;
+  }
+
+  .sony-hero-visual {
+    height: 220px;
   }
 
   .sony-bento-grid,
@@ -3187,5 +3244,188 @@ select:focus-visible {
 
   .sony-card-lead {
     grid-column: span 1;
+  }
+
+  .wire-updated,
+  .ai-synth-cta {
+    margin-left: 0;
+  }
+
+  .exp-detail {
+    margin: 10px 0 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .sony-header-inner {
+    height: 58px;
+    gap: 10px;
+  }
+
+  .sony-header-left {
+    gap: 12px;
+  }
+
+  .sony-wordmark {
+    font-size: 16px;
+    letter-spacing: 0.1em;
+  }
+
+  .infosys-ai-pill {
+    display: none;
+  }
+
+  .world-clock-popover {
+    right: -42px;
+    width: min(255px, calc(100vw - 24px));
+  }
+
+  .sony-breadcrumb-inner {
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .sony-edition-meta {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .sony-hero-deck {
+    font-size: 15px;
+  }
+
+  .sony-hero-actions {
+    flex-direction: column;
+  }
+
+  .sony-hero-actions .sony-btn-primary,
+  .sony-hero-actions .sony-btn-ghost,
+  .ai-showcase-buttons button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-carousel-bar {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  .sony-section,
+  .infosys-ai-section {
+    padding: 36px 0;
+  }
+
+  .sony-tabs,
+  .wire-provider-filters,
+  .author-track-tabs {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .sony-tabs::-webkit-scrollbar,
+  .wire-provider-filters::-webkit-scrollbar,
+  .author-track-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sony-tab {
+    flex-shrink: 0;
+    height: 38px;
+  }
+
+  .editorial-toolbar-group,
+  .wire-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .sony-card-body {
+    padding: 18px;
+  }
+
+  .ai-showcase-visual {
+    min-height: 210px;
+  }
+
+  .ai-showcase-copy {
+    padding: 20px 18px;
+  }
+
+  .ai-showcase-copy h3 {
+    font-size: 20px;
+  }
+
+  .ai-showcase-metric {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .press-row {
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .author-profile-card {
+    padding: 18px;
+  }
+
+  .author-links {
+    flex-direction: column;
+  }
+
+  .author-links .sony-btn-primary,
+  .author-links .sony-btn-outline {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .article-modal-backdrop {
+    padding: 0;
+  }
+
+  .article-modal {
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+
+  .article-modal-banner {
+    height: 120px;
+    padding: 14px 18px;
+  }
+
+  .article-modal-body {
+    padding: 20px 18px 28px;
+  }
+
+  .sony-footer {
+    padding: 36px 0 calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .footer-digest-form {
+    flex-direction: column;
+    max-width: 100%;
+  }
+
+  .footer-digest-form input,
+  .copilot-form input {
+    font-size: 16px;
+  }
+
+  .copilot-launcher {
+    right: 14px;
+    bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .copilot-widget {
+    right: 10px;
+    left: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom, 0px));
+    width: auto;
+    height: min(560px, calc(100dvh - 20px));
   }
 }
