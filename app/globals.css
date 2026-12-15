@@ -1,0 +1,2041 @@
+:root {
+  color-scheme: light;
+  --sony-black: #000000;
+  --sony-obsidian: #0d1017;
+  --sony-charcoal: #1c1e24;
+  --sony-white: #ffffff;
+  --sony-gray: #f5f5f7;
+  --sony-gray-mid: #e6e8ec;
+  --sony-border: #e1e3e8;
+  --sony-ink: #14151a;
+  --sony-muted: #585b66;
+  --sony-quiet: #797d8a;
+  --sony-blue: #0070cc;
+  --sony-blue-hover: #005aa6;
+  --sony-blue-tint: #eef5fc;
+  --sony-mint: #0f8b66;
+  --sony-amber: #c96b00;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 340px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+body {
+  margin: 0;
+  background: var(--sony-white);
+  color: var(--sony-ink);
+  font-family: "SST", "Helvetica Neue", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--sony-blue);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgb(0 112 204 / 18%);
+  color: var(--sony-black);
+}
+
+.sony-shell {
+  min-height: 100vh;
+}
+
+.sony-container {
+  width: min(1320px, 100%);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.scroll-progress-bar {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.scroll-progress-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--sony-blue);
+  transition: width 120ms ease-out;
+}
+
+/* Stark Black Sony Global Header */
+.sony-header {
+  position: sticky;
+  z-index: 40;
+  top: 0;
+  background: var(--sony-black);
+  color: var(--sony-white);
+  border-bottom: 1px solid #1d1f26;
+}
+
+.sony-header-inner {
+  display: flex;
+  height: 64px;
+  width: min(1320px, 100%);
+  margin: 0 auto;
+  padding: 0 32px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.sony-header-left {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-width: 0;
+}
+
+.sony-mobile-trigger {
+  display: none;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid #2b2e37;
+  border-radius: 3px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.sony-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.wordmark-sub {
+  padding: 2px 6px;
+  background: var(--sony-blue);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  border-radius: 2px;
+}
+
+.sony-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.sony-nav-link {
+  position: relative;
+  color: #c8cbd4;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: color 140ms ease;
+}
+
+.sony-nav-link:hover {
+  color: #ffffff;
+}
+
+.sony-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sony-search {
+  display: flex;
+  width: 215px;
+  height: 34px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid #2a2d36;
+  border-radius: 3px;
+  background: #12141a;
+  color: #9397a3;
+}
+
+.sony-search:focus-within {
+  border-color: var(--sony-blue);
+}
+
+.sony-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.sony-search input::placeholder {
+  color: #7d828f;
+}
+
+.sony-search kbd {
+  padding: 1px 5px;
+  border: 1px solid #353844;
+  border-radius: 2px;
+  color: #8c909c;
+  font-size: 10px;
+}
+
+.sony-header-icon {
+  position: relative;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #2a2d36;
+  border-radius: 3px;
+  color: #d6d9e0;
+}
+
+.sony-header-icon:hover {
+  border-color: #4f5463;
+  color: #fff;
+}
+
+.sony-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--sony-blue);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+/* World Clock in Dark Header */
+.world-clock {
+  position: relative;
+}
+
+.world-clock > summary {
+  display: flex;
+  height: 34px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid #2a2d36;
+  border-radius: 3px;
+  background: #12141a;
+  color: #d7dae2;
+  font-size: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.world-clock > summary::-webkit-details-marker {
+  display: none;
+}
+
+.world-clock > summary time {
+  font-variant-numeric: tabular-nums;
+}
+
+.world-clock-popover {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 245px;
+  padding: 14px;
+  border: 1px solid var(--sony-border);
+  border-radius: 4px;
+  background: var(--sony-white);
+  color: var(--sony-ink);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 22%);
+}
+
+.world-clock-heading {
+  display: grid;
+  gap: 2px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--sony-border);
+}
+
+.world-clock-heading strong {
+  color: var(--sony-blue);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.world-clock-heading span {
+  color: var(--sony-muted);
+  font-size: 11px;
+}
+
+.world-clock-list {
+  display: grid;
+}
+
+.world-clock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid #f0f1f4;
+}
+
+.world-clock-row:last-child {
+  border-bottom: 0;
+}
+
+.world-clock-row > span {
+  display: grid;
+}
+
+.world-clock-row strong {
+  font-size: 12px;
+}
+
+.world-clock-row small {
+  color: var(--sony-quiet);
+  font-size: 10px;
+}
+
+.world-clock-row time {
+  color: var(--sony-blue);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sony-ai-trigger {
+  display: inline-flex;
+  height: 34px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--sony-blue);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms ease;
+}
+
+.sony-ai-trigger:hover {
+  background: var(--sony-blue-hover);
+}
+
+.sony-mobile-drawer {
+  display: none;
+  flex-direction: column;
+  padding: 12px 24px 18px;
+  border-top: 1px solid #22252e;
+  background: #0a0b0f;
+}
+
+.sony-mobile-drawer a {
+  padding: 10px 0;
+  border-bottom: 1px solid #1b1d25;
+  color: #e2e4eb;
+  font-size: 14px;
+}
+
+/* Breadcrumb & Edition Bar */
+.sony-breadcrumb-bar {
+  border-bottom: 1px solid var(--sony-border);
+  background: var(--sony-gray);
+}
+
+.sony-breadcrumb-inner {
+  display: flex;
+  min-height: 40px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  font-size: 12px;
+}
+
+.sony-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--sony-muted);
+}
+
+.sony-breadcrumbs strong {
+  color: var(--sony-ink);
+  font-weight: 600;
+}
+
+.sony-edition-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--sony-muted);
+}
+
+.sony-live-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border: 1px solid var(--sony-border);
+  border-radius: 2px;
+  background: var(--sony-white);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sony-ink);
+}
+
+.sony-live-chip i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sony-amber);
+}
+
+.sony-live-chip.live i {
+  background: var(--sony-mint);
+}
+
+/* Sony Studio Hero */
+.sony-hero {
+  background:
+    radial-gradient(circle at 78% 35%, rgb(0 112 204 / 22%), transparent 44%),
+    radial-gradient(circle at 18% 75%, rgb(255 255 255 / 4%), transparent 40%),
+    linear-gradient(135deg, #06070a 0%, #111520 100%);
+  color: #ffffff;
+}
+
+.sony-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.85fr);
+  align-items: center;
+  gap: 40px;
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+.sony-hero-eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 4px 10px;
+  border-left: 3px solid var(--sony-blue);
+  background: rgb(255 255 255 / 6%);
+  color: #a9cfff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.sony-hero-copy h1 {
+  margin: 0;
+  font-size: clamp(28px, 3.6vw, 46px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: #ffffff;
+}
+
+.sony-hero-deck {
+  margin: 16px 0 0;
+  max-width: 60ch;
+  color: #c5cad6;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.sony-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  color: #8f96a6;
+  font-size: 13px;
+}
+
+.sony-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.sony-btn-primary {
+  display: inline-flex;
+  height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--sony-blue);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+.sony-btn-primary:hover {
+  background: var(--sony-blue-hover);
+}
+
+.sony-btn-ghost {
+  display: inline-flex;
+  height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  border: 1px solid #3c4252;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 4%);
+  color: #eef1f7;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sony-btn-ghost:hover {
+  border-color: #7c8499;
+}
+
+/* Precision Optical Lens Visual */
+.sony-hero-visual {
+  position: relative;
+  display: grid;
+  height: 290px;
+  place-items: center;
+  border: 1px solid #222736;
+  border-radius: 4px;
+  background: radial-gradient(circle at center, #141a29 0%, #090b10 78%);
+  overflow: hidden;
+}
+
+.lens-outer {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 50%;
+}
+
+.lens-mid {
+  position: absolute;
+  width: 162px;
+  height: 162px;
+  border: 2px solid rgb(0 112 204 / 45%);
+  border-radius: 50%;
+}
+
+.lens-inner {
+  position: relative;
+  display: grid;
+  width: 108px;
+  height: 108px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 32%, #24406e, #0a0e18 75%);
+  box-shadow: inset 0 0 24px rgb(0 112 204 / 40%);
+}
+
+.lens-glint {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  width: 16px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 45%);
+  transform: rotate(-30deg);
+}
+
+.lens-aperture {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #d6e7ff;
+  text-align: center;
+}
+
+.hero-spec-badge {
+  position: absolute;
+  padding: 4px 10px;
+  border: 1px solid #2c3244;
+  background: rgb(8 10 15 / 85%);
+  color: #b7becd;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.hero-spec-badge.top {
+  top: 14px;
+  left: 14px;
+}
+
+.hero-spec-badge.bottom {
+  right: 14px;
+  bottom: 14px;
+}
+
+/* Breaking Ribbon */
+.sony-ticker-strip {
+  border-top: 1px solid #1f2431;
+  background: #050609;
+}
+
+.sony-ticker-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 46px;
+  overflow-x: auto;
+}
+
+.sony-ticker-label {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  background: var(--sony-blue);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  border-radius: 2px;
+}
+
+.sony-ticker-scroll {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.sony-ticker-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  color: #e4e7ef;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.sony-ticker-item:hover {
+  color: #7cc0ff;
+}
+
+.ticker-source {
+  color: #77b7ff;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.sony-ticker-item small {
+  color: #7c8291;
+  font-size: 11px;
+}
+
+/* Main White & Gray Sections */
+.sony-section {
+  padding: 58px 0;
+  background: var(--sony-white);
+}
+
+.sony-section-alt {
+  background: var(--sony-gray);
+  border-top: 1px solid var(--sony-border);
+  border-bottom: 1px solid var(--sony-border);
+}
+
+.sony-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.sony-kicker {
+  margin: 0 0 6px;
+  color: var(--sony-blue);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sony-section-head h2 {
+  margin: 0;
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--sony-ink);
+}
+
+.sony-tabs,
+.wire-provider-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wire-provider-filters {
+  margin-bottom: 18px;
+}
+
+.sony-tab {
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--sony-border);
+  border-radius: 3px;
+  background: var(--sony-white);
+  color: var(--sony-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 130ms ease;
+}
+
+.sony-tab:hover {
+  border-color: #b4b9c4;
+  color: var(--sony-ink);
+}
+
+.sony-tab.active {
+  border-color: var(--sony-black);
+  background: var(--sony-black);
+  color: var(--sony-white);
+  font-weight: 600;
+}
+
+.sony-btn-outline {
+  display: inline-flex;
+  height: 36px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  border: 1px solid #c9cdd6;
+  border-radius: 3px;
+  background: var(--sony-white);
+  color: var(--sony-ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sony-btn-outline:hover {
+  border-color: var(--sony-black);
+}
+
+/* THE LATEST — Sony Bento Showcase Grid */
+.sony-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.sony-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--sony-border);
+  border-radius: 4px;
+  background: var(--sony-white);
+  overflow: hidden;
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+.sony-card:hover {
+  box-shadow: 0 14px 34px rgb(15 20 30 / 8%);
+  transform: translateY(-2px);
+}
+
+.sony-card-lead {
+  grid-column: span 2;
+}
+
+.sony-card-media {
+  display: flex;
+  height: 155px;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 18px;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.sony-card-lead .sony-card-media {
+  height: 195px;
+}
+
+.visual-ai {
+  background: linear-gradient(135deg, #0b162c 0%, #004e98 100%);
+}
+
+.visual-systems {
+  background: linear-gradient(135deg, #12131a 0%, #2b3245 100%);
+}
+
+.visual-opensource {
+  background: linear-gradient(135deg, #0b221e 0%, #145e4a 100%);
+}
+
+.visual-space {
+  background: linear-gradient(135deg, #090c18 0%, #2e2459 100%);
+}
+
+.visual-design {
+  background: linear-gradient(135deg, #1b1d24 0%, #434857 100%);
+}
+
+.visual-edge {
+  background: linear-gradient(135deg, #0a1f2c 0%, #135c75 100%);
+}
+
+.media-pill {
+  align-self: flex-start;
+  padding: 3px 9px;
+  background: rgb(0 0 0 / 55%);
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.media-code {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: rgb(255 255 255 / 80%);
+}
+
+.sony-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.sony-card-meta {
+  display: flex;
+  gap: 7px;
+  color: var(--sony-quiet);
+  font-size: 12px;
+}
+
+.sony-card-body h3 {
+  margin: 8px 0 10px;
+  font-size: 18px;
+  line-height: 1.32;
+}
+
+.sony-card-lead .sony-card-body h3 {
+  font-size: 22px;
+}
+
+.sony-card-title-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sony-ink);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sony-card-title-btn:hover {
+  color: var(--sony-blue);
+}
+
+.sony-card-body > p {
+  margin: 0;
+  color: var(--sony-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.sony-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.sony-author-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sony-author-chip > span {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sony-gray);
+  border: 1px solid var(--sony-border);
+  color: var(--sony-ink);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.sony-author-chip > small {
+  color: var(--sony-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.sony-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sony-save-icon,
+.press-save-btn {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid var(--sony-border);
+  border-radius: 3px;
+  background: var(--sony-white);
+  color: var(--sony-muted);
+  cursor: pointer;
+}
+
+.sony-save-icon.saved,
+.press-save-btn.saved,
+.toolbar-btn.saved {
+  border-color: var(--sony-blue);
+  background: var(--sony-blue-tint);
+  color: var(--sony-blue);
+}
+
+.sony-read-link {
+  display: inline-flex;
+  height: 32px;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--sony-blue);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sony-read-link:hover {
+  text-decoration: underline;
+}
+
+/* Press Room & Live Wire */
+.wire-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wire-sort {
+  display: inline-flex;
+  border: 1px solid var(--sony-border);
+  border-radius: 3px;
+  background: var(--sony-white);
+  overflow: hidden;
+}
+
+.wire-sort button {
+  height: 34px;
+  padding: 0 13px;
+  border: 0;
+  background: transparent;
+  color: var(--sony-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wire-sort button.active {
+  background: var(--sony-black);
+  color: var(--sony-white);
+}
+
+.wire-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--sony-border);
+  border-radius: 3px;
+  background: var(--sony-white);
+}
+
+.wire-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sony-ink);
+}
+
+.wire-status-pill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sony-amber);
+}
+
+.wire-status-pill.is-live i {
+  background: var(--sony-mint);
+}
+
+.wire-source-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.source-health {
+  padding: 2px 8px;
+  border: 1px solid var(--sony-border);
+  border-radius: 2px;
+  font-size: 11px;
+  color: var(--sony-muted);
+}
+
+.source-health.ok {
+  border-color: #b7e3d4;
+  background: #effaf6;
+  color: var(--sony-mint);
+}
+
+.wire-updated {
+  margin-left: auto;
+  color: var(--sony-quiet);
+  font-size: 11px;
+}
+
+.press-list {
+  border: 1px solid var(--sony-border);
+  border-radius: 4px;
+  background: var(--sony-white);
+}
+
+.press-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: start;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--sony-border);
+}
+
+.press-row:last-child {
+  border-bottom: 0;
+}
+
+.press-row:hover {
+  background: #fafbfd;
+}
+
+.press-date-col {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.press-date-col time {
+  font-weight: 700;
+  color: var(--sony-ink);
+}
+
+.press-provider {
+  color: var(--sony-muted);
+  font-size: 11px;
+}
+
+.press-badges {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.press-category {
+  padding: 2px 8px;
+  background: var(--sony-blue-tint);
+  color: var(--sony-blue);
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 2px;
+}
+
+.press-domain {
+  color: var(--sony-quiet);
+  font-size: 12px;
+}
+
+.press-title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--sony-ink);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.38;
+}
+
+.press-title:hover {
+  color: var(--sony-blue);
+}
+
+.press-ext {
+  color: var(--sony-quiet);
+  font-size: 13px;
+}
+
+.press-summary {
+  margin: 5px 0 0;
+  color: var(--sony-muted);
+  font-size: 13px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.press-action-col {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.press-points {
+  padding: 4px 8px;
+  border: 1px solid var(--sony-border);
+  border-radius: 3px;
+  background: var(--sony-gray);
+  color: var(--sony-ink);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sony-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 42px;
+  margin-top: 14px;
+  border: 1px solid var(--sony-border);
+  border-radius: 3px;
+  background: var(--sony-white);
+  color: var(--sony-ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sony-expand-btn:hover {
+  border-color: var(--sony-black);
+}
+
+/* Coverage Desks */
+.sony-desk-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sony-desk-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid var(--sony-border);
+  border-radius: 4px;
+  background: var(--sony-gray);
+  text-align: left;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.sony-desk-tile:hover {
+  border-color: var(--sony-ink);
+  background: var(--sony-white);
+}
+
+.sony-desk-tile.active {
+  border-color: var(--sony-blue);
+  background: var(--sony-blue-tint);
+}
+
+.desk-index {
+  color: var(--sony-quiet);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sony-desk-tile strong {
+  font-size: 16px;
+  color: var(--sony-ink);
+}
+
+.sony-desk-tile p {
+  margin: 0;
+  color: var(--sony-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.desk-cta {
+  margin-top: auto;
+  color: var(--sony-blue);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Split Hub: Reading List & Sources */
+.sony-split-hub {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.bookmarks-list {
+  display: grid;
+  gap: 10px;
+}
+
+.bookmark-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--sony-border);
+  border-radius: 4px;
+  background: var(--sony-white);
+}
+
+.bookmark-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.bookmark-kind {
+  color: var(--sony-blue);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.bookmark-link-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sony-ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bookmark-link-btn:hover {
+  color: var(--sony-blue);
+}
+
+.bookmark-copy small {
+  color: var(--sony-quiet);
+  font-size: 11px;
+}
+
+.bookmark-remove-btn {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid var(--sony-border);
+  border-radius: 3px;
+  background: var(--sony-gray);
+  color: var(--sony-muted);
+  cursor: pointer;
+}
+
+.sony-sources-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sony-source-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--sony-border);
+  border-radius: 4px;
+  background: var(--sony-white);
+  transition: border-color 140ms ease;
+}
+
+.sony-source-card:hover {
+  border-color: var(--sony-blue);
+}
+
+.source-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.source-top strong {
+  font-size: 14px;
+  color: var(--sony-ink);
+}
+
+.source-top span {
+  padding: 2px 6px;
+  background: var(--sony-gray);
+  color: var(--sony-blue);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.sony-source-card p {
+  margin: 0;
+  color: var(--sony-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.source-go {
+  margin-top: auto;
+  color: var(--sony-blue);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sony-empty {
+  padding: 28px;
+  border: 1px dashed #c9cdd6;
+  border-radius: 4px;
+  background: var(--sony-white);
+  color: var(--sony-muted);
+  text-align: center;
+}
+
+/* Stark Black Sony Global Footer */
+.sony-footer {
+  background: var(--sony-black);
+  color: #d4d7e0;
+  padding: 54px 0 32px;
+}
+
+.sony-footer-top {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.1fr) minmax(0, 1.5fr);
+  gap: 48px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid #1e212a;
+}
+
+.sony-footer-brand > p {
+  margin: 14px 0 0;
+  color: #9397a5;
+  font-size: 13px;
+  max-width: 42ch;
+}
+
+.footer-digest-box {
+  margin-top: 22px;
+}
+
+.footer-digest-label {
+  margin: 0 0 8px;
+  color: #7ebdff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.footer-digest-form {
+  display: flex;
+  gap: 8px;
+  max-width: 360px;
+}
+
+.footer-digest-form input {
+  flex: 1;
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid #2e323d;
+  border-radius: 3px;
+  background: #101218;
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.footer-digest-form button {
+  height: 36px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--sony-blue);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.footer-digest-done {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #7ee2c0;
+  font-size: 12px;
+}
+
+.sony-footer-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.sony-footer-cols h3 {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.sony-footer-cols ul {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sony-footer-cols a,
+.sony-footer-cols button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #9ba0ae;
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sony-footer-cols a:hover,
+.sony-footer-cols button:hover {
+  color: #ffffff;
+}
+
+.sony-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 22px;
+  color: #787d8a;
+  font-size: 12px;
+}
+
+/* Article Reader Modal (Crisp Editorial White) */
+.article-modal-backdrop,
+.brief-drawer-backdrop {
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgb(5 7 12 / 72%);
+  backdrop-filter: blur(6px);
+}
+
+.article-modal {
+  position: relative;
+  width: min(920px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 4px;
+  background: var(--sony-white);
+  color: var(--sony-ink);
+  box-shadow: 0 30px 90px rgb(0 0 0 / 45%);
+}
+
+.article-modal-progress {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  height: 3px;
+  background: var(--sony-gray);
+}
+
+.article-modal-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--sony-blue);
+}
+
+.article-modal-banner {
+  display: flex;
+  height: 145px;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 26px;
+  color: #ffffff;
+}
+
+.banner-kicker {
+  color: #9ecaff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.banner-core {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.banner-footer {
+  color: rgb(255 255 255 / 72%);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.article-modal-close {
+  position: absolute;
+  z-index: 6;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 3px;
+  background: rgb(0 0 0 / 55%);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.article-modal-body {
+  padding: 28px 34px 36px;
+}
+
+.article-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--sony-muted);
+  font-size: 12px;
+}
+
+.badge-accent {
+  padding: 3px 9px;
+  background: var(--sony-blue-tint);
+  color: var(--sony-blue);
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 2px;
+}
+
+.article-modal-header h2 {
+  margin: 12px 0 8px;
+  font-size: clamp(22px, 2.5vw, 30px);
+  line-height: 1.2;
+}
+
+.article-subtitle {
+  margin: 0;
+  color: var(--sony-muted);
+  font-size: 16px;
+}
+
+.article-byline-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--sony-border);
+}
+
+.article-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.author-avatar {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sony-black);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.article-author strong {
+  display: block;
+  font-size: 13px;
+}
+
+.article-author span {
+  color: var(--sony-muted);
+  font-size: 11px;
+}
+
+.article-toolbar {
+  display: flex;
+  gap: 8px;
+}
+
+.toolbar-btn {
+  display: inline-flex;
+  height: 34px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1px solid var(--sony-border);
+  border-radius: 3px;
+  background: var(--sony-white);
+  color: var(--sony-ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.article-reader-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(220px, 0.8fr);
+  gap: 28px;
+  margin-top: 24px;
+}
+
+.prose-section {
+  margin-bottom: 22px;
+}
+
+.prose-section h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.prose-section p {
+  margin: 0 0 12px;
+  color: #2f323b;
+  font-size: 15px;
+  line-height: 1.72;
+}
+
+.prose-quote {
+  margin: 18px 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--sony-blue);
+  background: var(--sony-gray);
+  color: var(--sony-ink);
+  font-size: 15px;
+  font-style: italic;
+}
+
+.article-aside {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.takeaways-box,
+.tags-box {
+  padding: 16px;
+  border: 1px solid var(--sony-border);
+  border-radius: 4px;
+  background: var(--sony-gray);
+}
+
+.takeaways-box ul {
+  display: grid;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.takeaways-box li {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.takeaways-box li > span:first-child {
+  color: var(--sony-blue);
+  font-weight: 700;
+}
+
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tag-cloud span {
+  padding: 4px 8px;
+  border: 1px solid var(--sony-border);
+  border-radius: 2px;
+  background: var(--sony-white);
+  color: var(--sony-muted);
+  font-size: 11px;
+}
+
+/* AI Brief Drawer */
+.brief-drawer-backdrop {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0;
+}
+
+.brief-drawer {
+  display: flex;
+  width: min(430px, 100vw);
+  height: 100vh;
+  flex-direction: column;
+  padding: 20px;
+  background: var(--sony-white);
+  color: var(--sony-ink);
+  box-shadow: -14px 0 40px rgb(0 0 0 / 28%);
+}
+
+.brief-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--sony-border);
+}
+
+.brief-drawer-header h2 {
+  margin: 2px 0 0;
+  font-size: 18px;
+}
+
+.brief-close-btn {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--sony-border);
+  border-radius: 3px;
+  background: var(--sony-white);
+  cursor: pointer;
+}
+
+.brief-status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 9px 11px;
+  border: 1px solid var(--sony-border);
+  border-radius: 3px;
+  background: var(--sony-gray);
+  font-size: 12px;
+}
+
+.brief-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sony-amber);
+}
+
+.brief-status-dot.connected {
+  background: var(--sony-mint);
+}
+
+.brief-retry-btn {
+  margin-left: auto;
+  padding: 3px 9px;
+  border: 1px solid var(--sony-border);
+  border-radius: 2px;
+  background: var(--sony-white);
+  color: var(--sony-blue);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.brief-model-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--sony-muted);
+}
+
+.brief-model-select select {
+  flex: 1;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--sony-border);
+  border-radius: 3px;
+  background: var(--sony-white);
+}
+
+.brief-quick-prompts {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.brief-quick-prompts button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--sony-border);
+  border-radius: 3px;
+  background: var(--sony-gray);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.brief-quick-prompts button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.brief-messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0;
+  overflow-y: auto;
+}
+
+.brief-message {
+  padding: 11px 13px;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.brief-message.assistant {
+  border: 1px solid var(--sony-border);
+  background: var(--sony-gray);
+}
+
+.brief-message.user {
+  align-self: flex-end;
+  max-width: 85%;
+  background: var(--sony-blue);
+  color: #ffffff;
+}
+
+.brief-message.is-error {
+  border-color: #eab5b5;
+  background: #fdf2f2;
+  color: #9b2626;
+}
+
+.brief-faqs {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--sony-border);
+  border-radius: 3px;
+  background: var(--sony-gray);
+}
+
+.brief-faqs summary {
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.brief-faq-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.brief-faq-item strong {
+  display: block;
+  font-size: 12px;
+  color: var(--sony-blue);
+}
+
+.brief-faq-item p {
+  margin: 3px 0 0;
+  color: var(--sony-muted);
+  font-size: 11px;
+}
+
+.brief-form {
+  display: flex;
+  gap: 8px;
+}
+
+.brief-form input {
+  flex: 1;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--sony-border);
+  border-radius: 3px;
+  background: var(--sony-white);
+  font-size: 13px;
+}
+
+.brief-form button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 0;
+  border-radius: 3px;
+  background: var(--sony-blue);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .sony-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sony-card-lead {
+    grid-column: span 2;
+  }
+
+  .sony-desk-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sony-split-hub,
+  .sony-footer-top {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .sony-container,
+  .sony-header-inner {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .sony-nav,
+  .sony-search {
+    display: none;
+  }
+
+  .sony-mobile-trigger,
+  .sony-mobile-drawer {
+    display: flex;
+  }
+
+  .sony-mobile-trigger {
+    display: grid;
+  }
+
+  .sony-hero-grid,
+  .article-reader-grid,
+  .press-row {
+    grid-template-columns: 1fr;
+  }
+
+  .sony-bento-grid,
+  .sony-desk-grid,
+  .sony-sources-grid,
+  .sony-footer-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .sony-card-lead {
+    grid-column: span 1;
+  }
+}
