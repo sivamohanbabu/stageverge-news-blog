@@ -1,27 +1,30 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
+import { EDITORIAL_ARTICLES } from "./data/articles";
+import { AUTHOR_PROFILE } from "./data/author";
 import { Icon } from "./icons";
+import type { NewsStory } from "./news-sources";
 
-const OLLAMA_URL = "http://localhost:11434";
+const OLLAMA_ENDPOINTS = ["http://localhost:11434", "http://127.0.0.1:11434"];
 const SYSTEM_PROMPT =
   "You are StageVerge AI's executive newsroom analyst. Help readers summarize, connect, and contextualize the supplied live news headlines, StageVerge AI pillars, and editorial dispatches. Ground all claims strictly in the provided context.";
 
 const QUICK_FAQS = [
   {
+    question: "How does StageVerge AI work right now?",
+    answer:
+      "Ask StageVerge AI uses a built-in browser newsroom engine that searches and synthesizes live headlines, editorial dispatches, and Siva Veludurthi's portfolio immediately—no setup required.",
+  },
+  {
+    question: "How do I upgrade to local Ollama streaming (optional)?",
+    answer:
+      "Install Ollama, run `ollama pull llama3.2`, start Ollama with `OLLAMA_ORIGINS=\"https://stageverge.com\" ollama serve`, and click Check.",
+  },
+  {
     question: "Where do live headlines come from?",
     answer:
-      "StageVerge fetches directly in your browser from Hacker News (Algolia API), DEV Community, and Spaceflight News API, refreshing automatically every 10 minutes.",
-  },
-  {
-    question: "How does StageVerge AI work without a backend?",
-    answer:
-      "You can generate an instant built-in executive brief from the loaded headlines anytime, or connect your local Ollama at http://localhost:11434 for full conversational AI streaming.",
-  },
-  {
-    question: "Who builds StageVerge?",
-    answer:
-      "StageVerge is engineered by Siva Veludurthi (@sivamohanbabu), focusing on AI 3D explorers, NVIDIA DGX / OpenUSD digital twins, and modern web platforms.",
+      "StageVerge fetches directly in your browser from Hacker News (Algolia API), DEV Community, and Spaceflight News API every 10 minutes.",
   },
 ];
 
@@ -32,20 +35,136 @@ type Message = {
   error?: boolean;
 };
 
+function buildBuiltInReply(
+  query: string,
+  stories: NewsStory[],
+  instantBriefText: string,
+): string {
+  const q = query.toLowerCase().trim();
+
+  // Author / portfolio intent
+  if (
+    /\b(siva|author|who|experience|portfolio|resume|project|projects|omniverse|dgx|twin|veludurthi|sivamohanbabu)\b/.test(
+      q,
+    )
+  ) {
+    const projectLines = AUTHOR_PROFILE.projects
+      .slice(0, 4)
+      .map((p) => `• ${p.name} (${p.track}): ${p.summary}`)
+      .join("\n");
+    return [
+      `${AUTHOR_PROFILE.name} (@${AUTHOR_PROFILE.handle}) — ${AUTHOR_PROFILE.role} based in ${AUTHOR_PROFILE.location}.`,
+      "",
+      AUTHOR_PROFILE.bio,
+      "",
+      "Highlighted Engineering Work:",
+      projectLines,
+    ].join("\n");
+  }
+
+  // Broad summary / digest intent
+  if (
+    /\b(summar|brief|digest|today|latest|headline|top|overview|trends|what'?s new)\b/.test(
+      q,
+    )
+  ) {
+    const aiStories = stories.filter((s) => s.category === "AI & ML").slice(0, 2);
+    const otherStories = stories
+      .filter((s) => s.category !== "AI & ML")
+      .slice(0, 2);
+    const picks = [...aiStories, ...otherStories];
+    if (picks.length === 0) return instantBriefText;
+
+    return [
+      `StageVerge AI Briefing (${stories.length} live & curated stories indexed):`,
+      "",
+      ...picks.map(
+        (s, idx) =>
+          `${idx + 1}. [${s.category}] ${s.title}\n   Source: ${s.provider} (${s.source})`,
+      ),
+      "",
+      `Featured Dispatch: "${EDITORIAL_ARTICLES[0].title}" — ${EDITORIAL_ARTICLES[0].excerpt}`,
+    ].join("\n");
+  }
+
+  // Keyword matching across live stories, editorial dispatches & author projects
+  const tokens = q
+    .split(/[^a-z0-9]+/)
+    .filter((token) => token.length >= 2);
+
+  const matchedStories = stories
+    .map((story) => {
+      const haystack =
+        `${story.title} ${story.summary} ${story.category} ${story.provider} ${story.source}`.toLowerCase();
+      const score = tokens.reduce(
+        (acc, tok) => acc + (haystack.includes(tok) ? 1 : 0),
+        0,
+      );
+      return { story, score };
+    })
+    .filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4);
+
+  const matchedArticles = EDITORIAL_ARTICLES.map((article) => {
+    const haystack =
+      `${article.title} ${article.subtitle} ${article.excerpt} ${article.category} ${article.tags.join(" ")}`.toLowerCase();
+    const score = tokens.reduce(
+      (acc, tok) => acc + (haystack.includes(tok) ? 1 : 0),
+      0,
+    );
+    return { article, score };
+  })
+    .filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 2);
+
+  if (matchedStories.length > 0 || matchedArticles.length > 0) {
+    const parts: string[] = [`Here is what matches "${query}" on StageVerge:`];
+
+    if (matchedArticles.length > 0) {
+      parts.push("", "Editorial Dispatches:");
+      matchedArticles.forEach(({ article }) => {
+        parts.push(`• ${article.title} (${article.category}) — ${article.excerpt}`);
+      });
+    }
+
+    if (matchedStories.length > 0) {
+      parts.push("", "Live News Wire:");
+      matchedStories.forEach(({ story }) => {
+        parts.push(
+          `• [${story.category}] ${story.title} — ${story.provider} (${story.source})`,
+        );
+      });
+    }
+
+    return parts.join("\n");
+  }
+
+  return [
+    `No exact keyword match for "${query}" in the current feed, so here is today's top briefing instead:`,
+    "",
+    instantBriefText,
+  ].join("\n");
+}
+
 export default function OllamaBrief({
   open,
   onOpenChange,
   newsContext,
   instantBriefText,
+  stories,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   newsContext: string;
   instantBriefText: string;
+  stories: NewsStory[];
 }) {
   const [models, setModels] = useState<string[]>([]);
   const [selectedModel, setSelectedModel] = useState("");
-  const [status, setStatus] = useState<"checking" | "connected" | "offline">("checking");
+  const [activeEndpoint, setActiveEndpoint] = useState(OLLAMA_ENDPOINTS[0]);
+  const [status, setStatus] = useState<"checking" | "connected" | "builtin">("checking");
   const [input, setInput] = useState("");
   const [isSending, setIsSending] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
@@ -53,29 +172,36 @@ export default function OllamaBrief({
       id: "welcome",
       role: "assistant",
       content:
-        "Welcome to StageVerge AI Copilot. Click 'Instant Wire Digest' for an immediate local summary, or connect Ollama for custom conversational Q&A.",
+        "Welcome to StageVerge AI Copilot. Ask anything about today's live headlines, AI dispatches, or Siva Veludurthi's engineering work.",
     },
   ]);
   const abortRef = useRef<AbortController | null>(null);
 
   const checkOllama = useCallback(async () => {
     setStatus("checking");
-    try {
-      const res = await fetch(`${OLLAMA_URL}/api/tags`, { cache: "no-store" });
-      if (!res.ok) throw new Error("Ollama unavailable");
-      const data = (await res.json()) as { models?: { name?: string }[] };
-      const names = (data.models ?? [])
-        .map((m) => m.name)
-        .filter((n): n is string => Boolean(n));
-      setModels(names);
-      if (names.length > 0 && !names.includes(selectedModel)) {
-        setSelectedModel(names[0]);
+    for (const endpoint of OLLAMA_ENDPOINTS) {
+      try {
+        const res = await fetch(`${endpoint}/api/tags`, { cache: "no-store" });
+        if (!res.ok) continue;
+        const data = (await res.json()) as { models?: { name?: string }[] };
+        const names = (data.models ?? [])
+          .map((m) => m.name)
+          .filter((n): n is string => Boolean(n));
+        if (names.length > 0) {
+          setActiveEndpoint(endpoint);
+          setModels(names);
+          if (!names.includes(selectedModel)) {
+            setSelectedModel(names[0]);
+          }
+          setStatus("connected");
+          return;
+        }
+      } catch {
+        // try next endpoint or use built-in engine
       }
-      setStatus(names.length > 0 ? "connected" : "offline");
-    } catch {
-      setModels([]);
-      setStatus("offline");
     }
+    setModels([]);
+    setStatus("builtin");
   }, [selectedModel]);
 
   useEffect(() => {
@@ -109,6 +235,19 @@ export default function OllamaBrief({
       content: trimmed,
     };
     const replyId = `a-${Date.now()}`;
+
+    // Always work seamlessly via built-in AI analyst when local Ollama isn't active
+    if (status !== "connected" || !selectedModel) {
+      const builtInReply = buildBuiltInReply(trimmed, stories, instantBriefText);
+      setMessages((prev) => [
+        ...prev,
+        userMsg,
+        { id: replyId, role: "assistant", content: builtInReply },
+      ]);
+      setInput("");
+      return;
+    }
+
     setMessages((prev) => [
       ...prev,
       userMsg,
@@ -122,13 +261,7 @@ export default function OllamaBrief({
     abortRef.current = controller;
 
     try {
-      if (!selectedModel) {
-        throw new Error(
-          "No local Ollama model detected. Use 'Instant Wire Digest' above, or start Ollama (`ollama serve`) and retry.",
-        );
-      }
-
-      const res = await fetch(`${OLLAMA_URL}/api/chat`, {
+      const res = await fetch(`${activeEndpoint}/api/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         signal: controller.signal,
@@ -177,14 +310,13 @@ export default function OllamaBrief({
           }
         }
       }
-    } catch (err) {
-      const msg =
-        err instanceof Error
-          ? err.message
-          : "Could not reach local Ollama at localhost:11434.";
+    } catch {
+      // Graceful fallback to built-in AI response instead of throwing an error
+      const fallback = buildBuiltInReply(trimmed, stories, instantBriefText);
+      setStatus("builtin");
       setMessages((prev) =>
         prev.map((m) =>
-          m.id === replyId ? { ...m, content: msg, error: true } : m,
+          m.id === replyId ? { ...m, content: fallback } : m,
         ),
       );
     } finally {
@@ -223,20 +355,25 @@ export default function OllamaBrief({
         </div>
 
         <div className="brief-status-row">
-          <span className={`brief-status-dot ${status}`} />
+          <span
+            className={`brief-status-dot ${
+              status === "connected" ? "connected" : status === "builtin" ? "connected" : ""
+            }`}
+          />
           <span>
             {status === "checking"
-              ? "Checking localhost:11434…"
+              ? "Checking local Ollama…"
               : status === "connected"
-                ? `Ollama Connected (${models.length} model${models.length === 1 ? "" : "s"})`
-                : "Instant Brief ready · Ollama offline"}
+                ? `Local Ollama (${selectedModel})`
+                : "Built-in AI Analyst · Ready"}
           </span>
           <button
             type="button"
             className="brief-retry-btn"
             onClick={() => void checkOllama()}
+            title="Check for local Ollama"
           >
-            Retry
+            Check Ollama
           </button>
         </div>
 
@@ -258,16 +395,25 @@ export default function OllamaBrief({
 
         <div className="brief-quick-prompts">
           <button type="button" onClick={handleInstantDigest}>
-            <Icon name="spark" size={13} /> Instant Wire Digest
+            <Icon name="spark" size={13} /> Wire Digest
           </button>
           <button
             type="button"
             onClick={() =>
-              void sendPrompt("Summarize today's top 3 stories and AI themes.")
+              void sendPrompt("Summarize today's top AI & engineering themes.")
             }
-            disabled={isSending || status !== "connected"}
+            disabled={isSending}
           >
-            <Icon name="news" size={13} /> Ollama Summary
+            <Icon name="news" size={13} /> AI Themes
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              void sendPrompt("Tell me about Siva Veludurthi's experience.")
+            }
+            disabled={isSending}
+          >
+            About Author
           </button>
         </div>
 
@@ -283,7 +429,7 @@ export default function OllamaBrief({
         </div>
 
         <details className="brief-faqs">
-          <summary>AI &amp; Newsroom FAQs</summary>
+          <summary>AI &amp; Local Ollama Setup (Optional)</summary>
           <div className="brief-faq-list">
             {QUICK_FAQS.map((faq) => (
               <div key={faq.question} className="brief-faq-item">
@@ -297,11 +443,7 @@ export default function OllamaBrief({
         <form className="brief-form" onSubmit={handleSubmit}>
           <input
             type="text"
-            placeholder={
-              status === "connected"
-                ? "Ask StageVerge AI about today's news…"
-                : "Click 'Instant Wire Digest' or start Ollama…"
-            }
+            placeholder="Ask about today's AI news, topics, or Siva's work…"
             value={input}
             onChange={(e) => setInput(e.target.value)}
           />

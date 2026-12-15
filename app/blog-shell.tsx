@@ -1100,6 +1100,7 @@ export default function BlogShell() {
         onOpenChange={setBriefOpen}
         newsContext={newsContext}
         instantBriefText={instantBriefText}
+        stories={stories}
       />
     </div>
   );
