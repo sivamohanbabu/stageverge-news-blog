@@ -192,13 +192,20 @@ function buildBuiltInReply(
     .sort((a, b) => b.score - a.score)
     .slice(0, 2);
 
-  // Broad author / portfolio intent when no narrower project/article beat it
+  // Broad author / portfolio intent when query is actually asking about Siva's bio/work
+  const authorQueryTokens = tokens.filter(
+    (tok) =>
+      !/^(siva|veludurthi|sivamohanbabu|author|portfolio|bio|resume|experience|background|work|profile|role|skills|projects?)$/.test(
+        tok,
+      ),
+  );
   if (
     /\b(siva|veludurthi|sivamohanbabu|author|portfolio|bio|resume|experience|background)\b/.test(
       q,
     ) &&
     matchedProjects.length === 0 &&
-    matchedArticles.length === 0
+    matchedArticles.length === 0 &&
+    authorQueryTokens.length === 0
   ) {
     return `${AUTHOR_PROFILE.name} is a Corporate Trainer & AI Systems Builder in ${AUTHOR_PROFILE.location}, leading "${AUTHOR_PROFILE.projects[0].name}", NVIDIA DGX & Omniverse L&D hubs, and StageVerge.`;
   }
