@@ -2,6 +2,7 @@
 
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ArticleModal from "./article-modal";
+import AuthorSection from "./author-section";
 import {
   BLOG_CATEGORIES,
   CURATED_SOURCES,
@@ -22,7 +23,9 @@ import {
 import OllamaBrief from "./ollama-brief";
 
 const AUTO_REFRESH_MS = 10 * 60 * 1000;
+const HERO_AUTO_MS = 6500;
 const BOOKMARKS_KEY = "stageverge_pulse_bookmarks_v1";
+const LIKES_KEY = "stageverge_pulse_likes_v1";
 
 type SavedBookmark =
   | { kind: "article"; id: string; title: string; meta: string }
@@ -32,16 +35,17 @@ const navLinks = [
   { label: "The Latest", id: "editorial" },
   { label: "Press Wire", id: "wire" },
   { label: "Topics", id: "topics" },
+  { label: "Author", id: "author" },
   { label: "Reading List", id: "bookmarks" },
   { label: "Sources", id: "sources" },
 ];
 
 const worldClockCities = [
   { city: "Local", timeZone: "local" },
+  { city: "Hyderabad", timeZone: "Asia/Kolkata" },
   { city: "Tokyo", timeZone: "Asia/Tokyo" },
   { city: "London", timeZone: "Europe/London" },
   { city: "New York", timeZone: "America/New_York" },
-  { city: "UTC", timeZone: "UTC" },
 ];
 
 function formatClock(date: Date | null, timeZone: string) {
@@ -56,11 +60,17 @@ function formatClock(date: Date | null, timeZone: string) {
 
 export default function BlogShell() {
   const [selectedCategory, setSelectedCategory] = useState<"All" | BlogCategory>("All");
+  const [selectedTag, setSelectedTag] = useState<string | null>(null);
+  const [viewMode, setViewMode] = useState<"bento" | "compact">("bento");
   const [search, setSearch] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [pageProgress, setPageProgress] = useState(0);
   const [today, setToday] = useState("");
   const [worldClockNow, setWorldClockNow] = useState<Date | null>(null);
+
+  const heroSlides = useMemo(() => EDITORIAL_ARTICLES.slice(0, 3), []);
+  const [heroIdx, setHeroIdx] = useState(0);
+  const [heroAutoPlay, setHeroAutoPlay] = useState(true);
 
   const [stories, setStories] = useState<NewsStory[]>(SAMPLE_NEWS_STORIES);
   const [statuses, setStatuses] = useState<SourceStatus[]>([
@@ -76,6 +86,7 @@ export default function BlogShell() {
   const [selectedArticle, setSelectedArticle] = useState<EditorialArticle | null>(null);
   const [briefOpen, setBriefOpen] = useState(false);
   const [bookmarks, setBookmarks] = useState<SavedBookmark[]>([]);
+  const [likedIds, setLikedIds] = useState<string[]>([]);
   const [digestEmail, setDigestEmail] = useState("");
   const [digestSaved, setDigestSaved] = useState(false);
 
@@ -87,6 +98,11 @@ export default function BlogShell() {
       if (raw) {
         const parsed = JSON.parse(raw) as SavedBookmark[];
         if (Array.isArray(parsed)) setBookmarks(parsed);
+      }
+      const rawLikes = window.localStorage.getItem(LIKES_KEY);
+      if (rawLikes) {
+        const parsedLikes = JSON.parse(rawLikes) as string[];
+        if (Array.isArray(parsedLikes)) setLikedIds(parsedLikes);
       }
     } catch {
       // ignore storage errors
@@ -113,6 +129,22 @@ export default function BlogShell() {
       // ignore storage errors
     }
   }, [bookmarks]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(LIKES_KEY, JSON.stringify(likedIds));
+    } catch {
+      // ignore storage errors
+    }
+  }, [likedIds]);
+
+  useEffect(() => {
+    if (!heroAutoPlay) return;
+    const timer = window.setInterval(() => {
+      setHeroIdx((prev) => (prev + 1) % heroSlides.length);
+    }, HERO_AUTO_MS);
+    return () => window.clearInterval(timer);
+  }, [heroAutoPlay, heroSlides.length]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -187,6 +219,21 @@ export default function BlogShell() {
     [bookmarks],
   );
 
+  const likedIdSet = useMemo(() => new Set(likedIds), [likedIds]);
+
+  const toggleLikeArticle = useCallback((articleId: string) => {
+    setLikedIds((prev) =>
+      prev.includes(articleId)
+        ? prev.filter((id) => id !== articleId)
+        : [...prev, articleId],
+    );
+  }, []);
+
+  function getLikesCount(articleId: string, idx: number) {
+    const base = 28 - idx * 3;
+    return base + (likedIdSet.has(articleId) ? 1 : 0);
+  }
+
   const toggleSaveArticle = useCallback((article: EditorialArticle) => {
     setBookmarks((prev) => {
       if (prev.some((b) => b.id === article.id)) {
@@ -222,25 +269,30 @@ export default function BlogShell() {
     });
   }, []);
 
-  const featuredArticle = useMemo(
-    () =>
-      EDITORIAL_ARTICLES.find((a) => a.featured) ?? EDITORIAL_ARTICLES[0],
-    [],
-  );
+  const activeHeroArticle = heroSlides[heroIdx] ?? EDITORIAL_ARTICLES[0];
+
+  const allTags = useMemo(() => {
+    const counts = new Map<string, number>();
+    EDITORIAL_ARTICLES.forEach((a) => {
+      a.tags.forEach((tag) => counts.set(tag, (counts.get(tag) ?? 0) + 1));
+    });
+    return Array.from(counts.keys()).slice(0, 8);
+  }, []);
 
   const filteredArticles = useMemo(() => {
     const q = search.trim().toLowerCase();
     return EDITORIAL_ARTICLES.filter((article) => {
       const matchesCat =
         selectedCategory === "All" || article.category === selectedCategory;
+      const matchesTag = !selectedTag || article.tags.includes(selectedTag);
       const matchesSearch =
         !q ||
         `${article.title} ${article.subtitle} ${article.excerpt} ${article.category} ${article.tags.join(" ")} ${article.author.name}`
           .toLowerCase()
           .includes(q);
-      return matchesCat && matchesSearch;
+      return matchesCat && matchesTag && matchesSearch;
     });
-  }, [selectedCategory, search]);
+  }, [selectedCategory, selectedTag, search]);
 
   const localTimeZone =
     worldClockNow && Intl.DateTimeFormat().resolvedOptions().timeZone
@@ -268,6 +320,10 @@ export default function BlogShell() {
     setDigestEmail("");
   }
 
+  function jumpToAuthor() {
+    document.getElementById("author")?.scrollIntoView({ behavior: "smooth" });
+  }
+
   return (
     <div className="sony-shell">
       <div className="scroll-progress-bar" aria-hidden="true">
@@ -288,7 +344,7 @@ export default function BlogShell() {
             </button>
 
             <a href="#top" className="sony-wordmark">
-              STAGEVERGE<span className="wordmark-sub">PULSE</span>
+              STAGEVERGE<span className="wordmark-sub">.COM</span>
             </a>
 
             <nav className="sony-nav" aria-label="Global navigation">
@@ -386,11 +442,11 @@ export default function BlogShell() {
       <div className="sony-breadcrumb-bar" id="top">
         <div className="sony-container sony-breadcrumb-inner">
           <div className="sony-breadcrumbs">
-            <span>StageVerge Global</span>
+            <span>stageverge.com</span>
             <span aria-hidden="true">›</span>
-            <span>Newsroom</span>
+            <span>Global Newsroom</span>
             <span aria-hidden="true">›</span>
-            <strong>Latest Dispatches &amp; Press Wire</strong>
+            <strong>Latest Dispatches &amp; Author Desk</strong>
           </div>
           <div className="sony-edition-meta">
             <span>{today || "Global Edition"}</span>
@@ -406,58 +462,114 @@ export default function BlogShell() {
         </div>
       </div>
 
-      {/* Sony Widescreen Dark Hero Showcase */}
+      {/* Sony Widescreen Dark Interactive Hero Showcase Carousel */}
       <section className="sony-hero" aria-labelledby="hero-title">
         <div className="sony-container sony-hero-grid">
-          <div className="sony-hero-copy">
+          <div className="sony-hero-copy" key={activeHeroArticle.id}>
             <span className="sony-hero-eyebrow">
-              FEATURED ANNOUNCEMENT · {featuredArticle.category.toUpperCase()}
+              DISPATCH 0{heroIdx + 1} / 0{heroSlides.length} ·{" "}
+              {activeHeroArticle.category.toUpperCase()}
             </span>
-            <h1 id="hero-title">{featuredArticle.title}</h1>
-            <p className="sony-hero-deck">{featuredArticle.subtitle}</p>
+            <h1 id="hero-title">{activeHeroArticle.title}</h1>
+            <p className="sony-hero-deck">{activeHeroArticle.subtitle}</p>
             <div className="sony-hero-meta">
-              <span>By {featuredArticle.author.name}</span>
+              <button
+                type="button"
+                className="hero-author-link"
+                onClick={jumpToAuthor}
+              >
+                By {activeHeroArticle.author.name}
+              </button>
               <span>·</span>
-              <span>{featuredArticle.publishedAt}</span>
+              <span>{activeHeroArticle.publishedAt}</span>
               <span>·</span>
-              <span>{featuredArticle.readTime}</span>
+              <span>{activeHeroArticle.readTime}</span>
             </div>
             <div className="sony-hero-actions">
               <button
                 type="button"
                 className="sony-btn-primary"
-                onClick={() => setSelectedArticle(featuredArticle)}
+                onClick={() => setSelectedArticle(activeHeroArticle)}
               >
                 Read Feature Dispatch <Icon name="arrow" size={16} />
               </button>
               <button
                 type="button"
                 className="sony-btn-ghost"
-                onClick={() => toggleSaveArticle(featuredArticle)}
+                onClick={() => toggleSaveArticle(activeHeroArticle)}
               >
                 <Icon
                   name={
-                    savedIdSet.has(featuredArticle.id)
+                    savedIdSet.has(activeHeroArticle.id)
                       ? "bookmarkFilled"
                       : "bookmark"
                   }
                   size={15}
                 />
-                {savedIdSet.has(featuredArticle.id) ? "Saved" : "Save Story"}
+                {savedIdSet.has(activeHeroArticle.id) ? "Saved" : "Save Story"}
+              </button>
+            </div>
+
+            {/* Interactive Carousel Controls */}
+            <div className="hero-carousel-bar" role="group" aria-label="Featured dispatch switcher">
+              <button
+                type="button"
+                className="carousel-step-btn"
+                onClick={() =>
+                  setHeroIdx(
+                    (prev) => (prev - 1 + heroSlides.length) % heroSlides.length,
+                  )
+                }
+                aria-label="Previous featured dispatch"
+              >
+                ←
+              </button>
+              <div className="carousel-dots">
+                {heroSlides.map((slide, idx) => (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    className={`carousel-dot${heroIdx === idx ? " active" : ""}`}
+                    onClick={() => setHeroIdx(idx)}
+                    aria-label={`Slide ${idx + 1}: ${slide.title}`}
+                  >
+                    0{idx + 1}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                className="carousel-step-btn"
+                onClick={() =>
+                  setHeroIdx((prev) => (prev + 1) % heroSlides.length)
+                }
+                aria-label="Next featured dispatch"
+              >
+                →
+              </button>
+              <button
+                type="button"
+                className="carousel-autoplay-btn"
+                onClick={() => setHeroAutoPlay((prev) => !prev)}
+              >
+                {heroAutoPlay ? "Pause" : "Auto"}
               </button>
             </div>
           </div>
 
-          {/* Sony-style precision optical hardware lens & acoustic rings */}
-          <div className="sony-hero-visual" aria-hidden="true">
+          <div
+            className="sony-hero-visual"
+            onClick={() => setSelectedArticle(activeHeroArticle)}
+            title="Click to read featured dispatch"
+          >
             <div className="lens-outer" />
             <div className="lens-mid" />
             <div className="lens-inner">
               <span className="lens-glint" />
-              <span className="lens-aperture">{featuredArticle.artLabel}</span>
+              <span className="lens-aperture">{activeHeroArticle.artLabel}</span>
             </div>
-            <span className="hero-spec-badge top">GLOBAL WIRE · LIVE</span>
-            <span className="hero-spec-badge bottom">AI · SYSTEMS · SPACE</span>
+            <span className="hero-spec-badge top">STAGEVERGE.COM · LIVE</span>
+            <span className="hero-spec-badge bottom">CLICK TO READ ↗</span>
           </div>
         </div>
 
@@ -484,7 +596,7 @@ export default function BlogShell() {
         </div>
       </section>
 
-      {/* THE LATEST — Asymmetric Sony Bento Showcase on Crisp White */}
+      {/* THE LATEST — Asymmetric Sony Bento Showcase + Interactive Controls */}
       <section className="sony-section" id="editorial" aria-labelledby="latest-title">
         <div className="sony-container">
           <div className="sony-section-head">
@@ -493,46 +605,109 @@ export default function BlogShell() {
               <h2 id="latest-title">The Latest</h2>
             </div>
 
-            <div className="sony-tabs" role="tablist" aria-label="Filter by topic">
-              {BLOG_CATEGORIES.map((category) => (
+            <div className="editorial-toolbar-group">
+              <div className="sony-tabs" role="tablist" aria-label="Filter by topic">
+                {BLOG_CATEGORIES.map((category) => (
+                  <button
+                    key={category}
+                    type="button"
+                    role="tab"
+                    aria-selected={selectedCategory === category}
+                    className={`sony-tab${selectedCategory === category ? " active" : ""}`}
+                    onClick={() => setSelectedCategory(category)}
+                  >
+                    {category}
+                  </button>
+                ))}
+              </div>
+
+              <div className="view-toggle" role="group" aria-label="Layout view">
                 <button
-                  key={category}
                   type="button"
-                  role="tab"
-                  aria-selected={selectedCategory === category}
-                  className={`sony-tab${selectedCategory === category ? " active" : ""}`}
-                  onClick={() => setSelectedCategory(category)}
+                  className={viewMode === "bento" ? "active" : ""}
+                  onClick={() => setViewMode("bento")}
                 >
-                  {category}
+                  Showcase
                 </button>
-              ))}
+                <button
+                  type="button"
+                  className={viewMode === "compact" ? "active" : ""}
+                  onClick={() => setViewMode("compact")}
+                >
+                  Compact
+                </button>
+              </div>
             </div>
+          </div>
+
+          {/* Interactive Tag Quick-Filter Bar */}
+          <div className="tag-filter-strip" aria-label="Filter by tag">
+            <span className="tag-filter-label">TAGS:</span>
+            {allTags.map((tag) => {
+              const active = selectedTag === tag;
+              return (
+                <button
+                  key={tag}
+                  type="button"
+                  className={`tag-filter-chip${active ? " active" : ""}`}
+                  onClick={() => setSelectedTag(active ? null : tag)}
+                >
+                  #{tag}
+                </button>
+              );
+            })}
+            {selectedTag && (
+              <button
+                type="button"
+                className="tag-clear-link"
+                onClick={() => setSelectedTag(null)}
+              >
+                Reset tag
+              </button>
+            )}
           </div>
 
           {filteredArticles.length === 0 ? (
             <div className="sony-empty">
-              <p>No dispatches match your current search or topic filter.</p>
+              <p>No dispatches match your current search, topic, or tag filter.</p>
             </div>
           ) : (
-            <div className="sony-bento-grid">
+            <div
+              className={
+                viewMode === "bento" ? "sony-bento-grid" : "sony-compact-list"
+              }
+            >
               {filteredArticles.map((article, index) => {
                 const isSaved = savedIdSet.has(article.id);
-                const isLead = index === 0 && selectedCategory === "All" && !search;
+                const isLiked = likedIdSet.has(article.id);
+                const likesCount = getLikesCount(article.id, index);
+                const isLead =
+                  viewMode === "bento" &&
+                  index === 0 &&
+                  selectedCategory === "All" &&
+                  !selectedTag &&
+                  !search;
+
                 return (
                   <article
                     key={article.id}
-                    className={`sony-card${isLead ? " sony-card-lead" : ""}`}
+                    className={`sony-card${isLead ? " sony-card-lead" : ""}${viewMode === "compact" ? " sony-card-compact" : ""}`}
                   >
-                    <div
-                      className={`sony-card-media visual-${article.art}`}
-                      onClick={() => setSelectedArticle(article)}
-                    >
-                      <span className="media-pill">{article.category}</span>
-                      <span className="media-code">{article.artLabel}</span>
-                    </div>
+                    {viewMode === "bento" && (
+                      <div
+                        className={`sony-card-media visual-${article.art}`}
+                        onClick={() => setSelectedArticle(article)}
+                      >
+                        <span className="media-pill">{article.category}</span>
+                        <span className="media-code">{article.artLabel}</span>
+                      </div>
+                    )}
 
                     <div className="sony-card-body">
                       <div className="sony-card-meta">
+                        {viewMode === "compact" && (
+                          <span className="compact-cat">{article.category}</span>
+                        )}
                         <time>{article.publishedAt}</time>
                         <span>·</span>
                         <span>{article.readTime}</span>
@@ -550,13 +725,42 @@ export default function BlogShell() {
 
                       <p>{article.excerpt}</p>
 
+                      <div className="card-inline-tags">
+                        {article.tags.slice(0, 3).map((tag) => (
+                          <button
+                            key={tag}
+                            type="button"
+                            className={`inline-tag-btn${selectedTag === tag ? " active" : ""}`}
+                            onClick={() =>
+                              setSelectedTag(selectedTag === tag ? null : tag)
+                            }
+                          >
+                            #{tag}
+                          </button>
+                        ))}
+                      </div>
+
                       <div className="sony-card-foot">
-                        <div className="sony-author-chip">
+                        <button
+                          type="button"
+                          className="sony-author-chip"
+                          onClick={jumpToAuthor}
+                          title="Jump to About Author"
+                        >
                           <span>{article.author.initials}</span>
                           <small>{article.author.name}</small>
-                        </div>
+                        </button>
 
                         <div className="sony-card-actions">
+                          <button
+                            type="button"
+                            className={`sony-like-btn${isLiked ? " liked" : ""}`}
+                            onClick={() => toggleLikeArticle(article.id)}
+                            aria-label="Applaud dispatch"
+                          >
+                            <span>{isLiked ? "♥" : "♡"}</span>
+                            <span>{likesCount}</span>
+                          </button>
                           <button
                             type="button"
                             className={`sony-save-icon${isSaved ? " saved" : ""}`}
@@ -573,7 +777,7 @@ export default function BlogShell() {
                             className="sony-read-link"
                             onClick={() => setSelectedArticle(article)}
                           >
-                            Read more <Icon name="arrow" size={14} />
+                            Read <Icon name="arrow" size={14} />
                           </button>
                         </div>
                       </div>
@@ -600,7 +804,7 @@ export default function BlogShell() {
         onRefresh={() => setRefreshTick((t) => t + 1)}
       />
 
-      {/* EXPLORE BY DESK — Sony Product-World Style Category Tiles */}
+      {/* EXPLORE BY DESK */}
       <section className="sony-section" id="topics" aria-labelledby="topics-title">
         <div className="sony-container">
           <div className="sony-section-head">
@@ -648,6 +852,9 @@ export default function BlogShell() {
           </div>
         </div>
       </section>
+
+      {/* ABOUT THE AUTHOR & ENGINEERING EXPERIENCE */}
+      <AuthorSection />
 
       {/* READING LIST + PRESS SOURCES HUB */}
       <section className="sony-section sony-section-alt" id="bookmarks" aria-labelledby="bookmarks-title">
@@ -762,10 +969,10 @@ export default function BlogShell() {
           <div className="sony-footer-top">
             <div className="sony-footer-brand">
               <span className="sony-wordmark">
-                STAGEVERGE<span className="wordmark-sub">PULSE</span>
+                STAGEVERGE<span className="wordmark-sub">.COM</span>
               </span>
               <p>
-                High-contrast editorial newsroom and real-time builder wire powered by public developer and science feeds.
+                Global tech newsroom, AI dispatches, and engineering portfolio by Siva Veludurthi.
               </p>
 
               <div className="footer-digest-box">
@@ -792,21 +999,21 @@ export default function BlogShell() {
 
             <div className="sony-footer-cols">
               <div>
-                <h3>Newsroom</h3>
+                <h3>StageVerge</h3>
                 <ul>
                   <li><a href="#editorial">The Latest</a></li>
-                  <li><a href="#wire">Press Releases</a></li>
+                  <li><a href="#wire">Press Wire</a></li>
                   <li><a href="#topics">Coverage Desks</a></li>
-                  <li><a href="#bookmarks">Reading List</a></li>
+                  <li><a href="#author">About Author</a></li>
                 </ul>
               </div>
               <div>
-                <h3>Live Sources</h3>
+                <h3>Author &amp; Work</h3>
                 <ul>
-                  <li><a href="https://news.ycombinator.com/" target="_blank" rel="noopener noreferrer">Hacker News</a></li>
-                  <li><a href="https://dev.to/" target="_blank" rel="noopener noreferrer">DEV Community</a></li>
-                  <li><a href="https://spaceflightnewsapi.net/" target="_blank" rel="noopener noreferrer">Spaceflight News</a></li>
-                  <li><a href="https://arxiv.org/list/cs.AI/recent" target="_blank" rel="noopener noreferrer">arXiv CS.AI</a></li>
+                  <li><a href="https://github.com/sivamohanbabu" target="_blank" rel="noopener noreferrer">GitHub (@sivamohanbabu)</a></li>
+                  <li><a href="https://sattjiva.com" target="_blank" rel="noopener noreferrer">sattjiva.com</a></li>
+                  <li><a href="https://stageverge.com" target="_blank" rel="noopener noreferrer">stageverge.com</a></li>
+                  <li><a href="#bookmarks">Reading List</a></li>
                 </ul>
               </div>
               <div>
@@ -829,7 +1036,7 @@ export default function BlogShell() {
           </div>
 
           <div className="sony-footer-bottom">
-            <span>© 2026 StageVerge Pulse · Global Edition</span>
+            <span>© 2026 StageVerge (stageverge.com) · Siva Veludurthi</span>
             <span>Static Next.js Export · Local-First AI &amp; Browser Bookmarks</span>
           </div>
         </div>
@@ -838,7 +1045,18 @@ export default function BlogShell() {
       <ArticleModal
         article={selectedArticle}
         isSaved={selectedArticle ? savedIdSet.has(selectedArticle.id) : false}
+        likesCount={
+          selectedArticle
+            ? getLikesCount(
+                selectedArticle.id,
+                EDITORIAL_ARTICLES.findIndex((a) => a.id === selectedArticle.id),
+              )
+            : 0
+        }
+        isLiked={selectedArticle ? likedIdSet.has(selectedArticle.id) : false}
+        onToggleLike={toggleLikeArticle}
         onToggleSave={toggleSaveArticle}
+        onJumpToAuthor={jumpToAuthor}
         onClose={() => setSelectedArticle(null)}
       />
 

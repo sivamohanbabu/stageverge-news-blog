@@ -7,16 +7,25 @@ import { Icon } from "./icons";
 export default function ArticleModal({
   article,
   isSaved,
+  likesCount,
+  isLiked,
+  onToggleLike,
   onToggleSave,
+  onJumpToAuthor,
   onClose,
 }: {
   article: EditorialArticle | null;
   isSaved: boolean;
+  likesCount: number;
+  isLiked: boolean;
+  onToggleLike: (articleId: string) => void;
   onToggleSave: (article: EditorialArticle) => void;
+  onJumpToAuthor: () => void;
   onClose: () => void;
 }) {
   const [readProgress, setReadProgress] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [largeText, setLargeText] = useState(false);
   const modalRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -80,7 +89,7 @@ export default function ArticleModal({
           className={`article-modal-banner visual-${article.art}`}
           aria-hidden="true"
         >
-          <span className="banner-kicker">STAGEVERGE PULSE · PRESS DISPATCH</span>
+          <span className="banner-kicker">STAGEVERGE.COM · PRESS DISPATCH</span>
           <span className="banner-core">{article.artLabel}</span>
           <span className="banner-footer">GLOBAL NEWSROOM · FEATURE REPORT</span>
         </div>
@@ -106,15 +115,39 @@ export default function ArticleModal({
             <p className="article-subtitle">{article.subtitle}</p>
 
             <div className="article-byline-row">
-              <div className="article-author">
+              <button
+                type="button"
+                className="article-author-btn"
+                onClick={() => {
+                  onClose();
+                  onJumpToAuthor();
+                }}
+                title="View author profile & experience"
+              >
                 <span className="author-avatar">{article.author.initials}</span>
                 <div>
                   <strong>{article.author.name}</strong>
                   <span>{article.author.role}</span>
                 </div>
-              </div>
+              </button>
 
               <div className="article-toolbar">
+                <button
+                  type="button"
+                  className={`toolbar-btn${largeText ? " saved" : ""}`}
+                  onClick={() => setLargeText((prev) => !prev)}
+                  title="Toggle larger reading font"
+                >
+                  {largeText ? "A-" : "A+"}
+                </button>
+                <button
+                  type="button"
+                  className={`toolbar-btn${isLiked ? " saved" : ""}`}
+                  onClick={() => onToggleLike(article.id)}
+                >
+                  <span>{isLiked ? "♥" : "♡"}</span>
+                  <span>{likesCount}</span>
+                </button>
                 <button
                   type="button"
                   className={`toolbar-btn${isSaved ? " saved" : ""}`}
@@ -132,14 +165,14 @@ export default function ArticleModal({
                   onClick={() => void handleCopyLink()}
                 >
                   <Icon name={copied ? "check" : "external"} size={15} />
-                  {copied ? "Link copied" : "Copy link"}
+                  {copied ? "Copied" : "Share"}
                 </button>
               </div>
             </div>
           </header>
 
           <div className="article-reader-grid">
-            <div className="article-prose">
+            <div className={`article-prose${largeText ? " prose-large" : ""}`}>
               {article.sections.map((section) => (
                 <section key={section.heading} className="prose-section">
                   <h3>{section.heading}</h3>

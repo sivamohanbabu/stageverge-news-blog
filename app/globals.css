@@ -1981,6 +1981,572 @@ select:focus-visible {
   cursor: pointer;
 }
 
+/* Interactive Hero Carousel, Editorial Toolbar & Author Section */
+.hero-author-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #a9cfff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hero-author-link:hover {
+  text-decoration: underline;
+}
+
+.hero-carousel-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 6px;
+  border: 1px solid #242938;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 4%);
+}
+
+.carousel-step-btn,
+.carousel-dot,
+.carousel-autoplay-btn {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: #b4bac8;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.carousel-step-btn:hover,
+.carousel-dot:hover,
+.carousel-autoplay-btn:hover {
+  color: #ffffff;
+  background: rgb(255 255 255 / 8%);
+}
+
+.carousel-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.carousel-dot.active {
+  background: var(--sony-blue);
+  color: #ffffff;
+}
+
+.carousel-autoplay-btn {
+  border-left: 1px solid #2a3040;
+  border-radius: 0 3px 3px 0;
+  color: #8fbfff;
+}
+
+.sony-hero-visual {
+  cursor: pointer;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.sony-hero-visual:hover {
+  border-color: var(--sony-blue);
+  transform: translateY(-2px);
+}
+
+.editorial-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.view-toggle {
+  display: inline-flex;
+  border: 1px solid var(--sony-border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.view-toggle button {
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  background: var(--sony-white);
+  color: var(--sony-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.view-toggle button.active {
+  background: var(--sony-blue);
+  color: #ffffff;
+}
+
+.tag-filter-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 20px;
+}
+
+.tag-filter-label {
+  color: var(--sony-quiet);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.tag-filter-chip {
+  padding: 4px 10px;
+  border: 1px solid var(--sony-border);
+  border-radius: 2px;
+  background: var(--sony-gray);
+  color: var(--sony-muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tag-filter-chip.active,
+.inline-tag-btn.active {
+  border-color: var(--sony-blue);
+  background: var(--sony-blue-tint);
+  color: var(--sony-blue);
+}
+
+.tag-clear-link {
+  padding: 2px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--sony-blue);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sony-compact-list {
+  display: grid;
+  gap: 12px;
+}
+
+.sony-card-compact .sony-card-body {
+  padding: 18px 22px;
+}
+
+.compact-cat {
+  padding: 2px 7px;
+  background: var(--sony-blue-tint);
+  color: var(--sony-blue);
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 2px;
+}
+
+.card-inline-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.inline-tag-btn {
+  padding: 2px 7px;
+  border: 1px solid var(--sony-border);
+  border-radius: 2px;
+  background: var(--sony-gray);
+  color: var(--sony-muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.sony-author-chip {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sony-author-chip:hover small {
+  color: var(--sony-blue);
+}
+
+.sony-like-btn {
+  display: inline-flex;
+  height: 32px;
+  align-items: center;
+  gap: 5px;
+  padding: 0 9px;
+  border: 1px solid var(--sony-border);
+  border-radius: 3px;
+  background: var(--sony-white);
+  color: var(--sony-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sony-like-btn.liked {
+  border-color: #d94a6a;
+  background: #fff0f4;
+  color: #c8234a;
+}
+
+.article-author-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.article-author-btn strong {
+  display: block;
+  font-size: 13px;
+  color: var(--sony-ink);
+}
+
+.article-author-btn:hover strong {
+  color: var(--sony-blue);
+}
+
+.article-author-btn span:not(.author-avatar) {
+  color: var(--sony-muted);
+  font-size: 11px;
+}
+
+.article-prose.prose-large .prose-section p {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* About the Author & Engineering Experience */
+.sony-author-section {
+  background: var(--sony-white);
+  border-top: 1px solid var(--sony-border);
+}
+
+.author-track-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.author-showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(290px, 0.9fr) minmax(0, 1.45fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.author-profile-card {
+  padding: 24px;
+  border: 1px solid var(--sony-border);
+  border-radius: 4px;
+  background: var(--sony-gray);
+}
+
+.author-card-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.author-monogram {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 4px;
+  background: var(--sony-black);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  border-bottom: 3px solid var(--sony-blue);
+}
+
+.author-card-banner h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.author-handle {
+  margin: 2px 0 0;
+  color: var(--sony-blue);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.author-role-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--sony-border);
+  color: var(--sony-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.author-bio {
+  margin: 12px 0 0;
+  color: var(--sony-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.author-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.author-links .sony-btn-primary,
+.author-links .sony-btn-outline {
+  height: 38px;
+  font-size: 13px;
+}
+
+.author-skills-block {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--sony-border);
+}
+
+.author-skills-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.skill-reset-btn {
+  padding: 2px 8px;
+  border: 1px solid var(--sony-border);
+  border-radius: 2px;
+  background: var(--sony-white);
+  color: var(--sony-blue);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.author-skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.author-skill-pill {
+  padding: 5px 10px;
+  border: 1px solid var(--sony-border);
+  border-radius: 3px;
+  background: var(--sony-white);
+  color: var(--sony-ink);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 130ms ease;
+}
+
+.author-skill-pill:hover {
+  border-color: var(--sony-blue);
+}
+
+.author-skill-pill.active {
+  border-color: var(--sony-blue);
+  background: var(--sony-blue);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.author-experience-col {
+  display: grid;
+  gap: 20px;
+}
+
+.exp-timeline-list {
+  display: grid;
+  gap: 10px;
+}
+
+.exp-timeline-item {
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid var(--sony-border);
+  border-radius: 4px;
+  background: var(--sony-white);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.exp-timeline-item:hover {
+  border-color: #aeb4c2;
+}
+
+.exp-timeline-item.active {
+  border-color: var(--sony-blue);
+  border-left-width: 4px;
+  background: #fafcff;
+}
+
+.exp-item-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.exp-index {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 3px;
+  background: var(--sony-gray);
+  color: var(--sony-blue);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.exp-item-titles {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+}
+
+.exp-period {
+  color: var(--sony-blue);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.exp-item-titles strong {
+  font-size: 15px;
+  color: var(--sony-ink);
+}
+
+.exp-chevron {
+  color: var(--sony-muted);
+  transition: transform 150ms ease;
+}
+
+.exp-timeline-item.active .exp-chevron {
+  transform: rotate(180deg);
+  color: var(--sony-blue);
+}
+
+.exp-detail {
+  margin: 12px 0 0 44px;
+  color: var(--sony-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.author-projects-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.author-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.author-project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid var(--sony-border);
+  border-radius: 4px;
+  background: var(--sony-gray);
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.author-project-card:hover {
+  border-color: var(--sony-blue);
+  background: var(--sony-white);
+  transform: translateY(-2px);
+}
+
+.project-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.project-track-tag {
+  padding: 2px 7px;
+  background: var(--sony-blue-tint);
+  color: var(--sony-blue);
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 2px;
+}
+
+.project-highlight {
+  color: var(--sony-quiet);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.author-project-card strong {
+  font-size: 15px;
+  color: var(--sony-ink);
+}
+
+.author-project-card p {
+  margin: 0;
+  color: var(--sony-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.project-stack-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.project-stack-row span {
+  padding: 2px 7px;
+  border: 1px solid var(--sony-border);
+  background: var(--sony-white);
+  color: var(--sony-muted);
+  font-size: 11px;
+  border-radius: 2px;
+}
+
+.project-stack-row span.matched {
+  border-color: var(--sony-blue);
+  background: var(--sony-blue);
+  color: #ffffff;
+}
+
+.project-repo-link {
+  margin-top: auto;
+  padding-top: 6px;
+  color: var(--sony-blue);
+  font-size: 11px;
+  font-weight: 600;
+}
+
 /* Responsive */
 @media (max-width: 1100px) {
   .sony-bento-grid {
@@ -1996,7 +2562,8 @@ select:focus-visible {
   }
 
   .sony-split-hub,
-  .sony-footer-top {
+  .sony-footer-top,
+  .author-showcase-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -2031,7 +2598,8 @@ select:focus-visible {
   .sony-bento-grid,
   .sony-desk-grid,
   .sony-sources-grid,
-  .sony-footer-cols {
+  .sony-footer-cols,
+  .author-projects-grid {
     grid-template-columns: 1fr;
   }
 

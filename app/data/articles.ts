@@ -53,9 +53,9 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     excerpt:
       "Teams are moving routine summarization, code triage, and document search onto quantized local models—keeping cloud frontier calls for the hardest 10% of reasoning.",
     author: {
-      name: "Maya Chen",
-      role: "AI Systems Editor",
-      initials: "MC",
+      name: "Siva Veludurthi",
+      role: "Software Engineer · Founder, StageVerge",
+      initials: "SV",
     },
     publishedAt: "Dec 15, 2026",
     readTime: "6 min read",
@@ -95,9 +95,9 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     excerpt:
       "A pre-exported HTML shell loads instantaneously from any CDN while live news modules hydrate asynchronously with graceful offline fallbacks.",
     author: {
-      name: "Ibrahim Khan",
-      role: "Staff Infrastructure Writer",
-      initials: "IK",
+      name: "Siva Veludurthi",
+      role: "Software Engineer · Hyderabad",
+      initials: "SV",
     },
     publishedAt: "Dec 14, 2026",
     readTime: "5 min read",
