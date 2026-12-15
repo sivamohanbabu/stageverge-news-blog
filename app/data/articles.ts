@@ -63,7 +63,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     art: "ai",
     artLabel: "LOCAL INFERENCE",
     image: "/images/ai-local-workflows.jpg",
-    tags: ["Ollama", "Quantization", "Edge AI", "Privacy"],
+    tags: ["Local AI", "Quantization", "Edge AI", "Privacy"],
     takeaways: [
       "Hybrid routing cuts API spend by 60–80% without sacrificing answer quality on structured tasks.",
       "Sub-100ms time-to-first-token on modern laptop GPUs changes how interfaces feel.",

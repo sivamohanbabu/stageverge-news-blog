@@ -116,11 +116,11 @@ export const AUTHOR_PROFILE = {
       highlight: "Enterprise L&D",
     },
     {
-      name: "StageVerge Pulse",
+      name: "StageVerge",
       repo: "stageverge-news-blog",
       track: "Full-Stack & Cloud",
       summary:
-        "Sony-inspired global newsroom and live multi-source tech wire built with Next.js static export and local Ollama briefing.",
+        "Official publication, live multi-source tech wire, and training portfolio built with Next.js static export and a built-in AI Copilot.",
       stack: ["TypeScript", "Next.js", "React"],
       url: "https://github.com/sivamohanbabu/stageverge-news-blog",
       highlight: "Newsroom & Live Wire",
