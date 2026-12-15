@@ -55,7 +55,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
       "Teams are moving routine summarization, code triage, and document search onto quantized local models—keeping cloud frontier calls for the hardest 10% of reasoning.",
     author: {
       name: "Siva Veludurthi",
-      role: "Software Engineer · Founder, StageVerge",
+      role: "Corporate Trainer · Founder, StageVerge",
       initials: "SV",
     },
     publishedAt: "Dec 15, 2026",
@@ -98,7 +98,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
       "A pre-exported HTML shell loads instantaneously from any CDN while live news modules hydrate asynchronously with graceful offline fallbacks.",
     author: {
       name: "Siva Veludurthi",
-      role: "Software Engineer · Hyderabad",
+      role: "Training & Systems · Hyderabad",
       initials: "SV",
     },
     publishedAt: "Dec 14, 2026",
@@ -140,7 +140,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
       "Top maintainers are replacing cryptic version tags with narrative dispatches explaining benchmarks, migration paths, and breaking-change rationale.",
     author: {
       name: "Siva Veludurthi",
-      role: "Software Engineer · StageVerge",
+      role: "Corporate Trainer · StageVerge",
       initials: "SV",
     },
     publishedAt: "Dec 13, 2026",
@@ -174,7 +174,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
       "From launch cadence trackers to deep-space DSN status streams, structured public data has turned space coverage into a real-time discipline.",
     author: {
       name: "Siva Veludurthi",
-      role: "Software Engineer · StageVerge",
+      role: "Corporate Trainer · StageVerge",
       initials: "SV",
     },
     publishedAt: "Dec 12, 2026",
@@ -208,7 +208,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
       "Readers spend longer with dispatches when typography, hairline dividers, and deliberate accent signals replace flashing carousels.",
     author: {
       name: "Siva Veludurthi",
-      role: "Software Engineer · StageVerge",
+      role: "Corporate Trainer · StageVerge",
       initials: "SV",
     },
     publishedAt: "Dec 10, 2026",
@@ -241,7 +241,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
       "Pulling headlines from diverse community APIs requires strict URL checks, resilient date parsing, and transparent source attribution.",
     author: {
       name: "Siva Veludurthi",
-      role: "Software Engineer · StageVerge",
+      role: "Corporate Trainer · StageVerge",
       initials: "SV",
     },
     publishedAt: "Dec 08, 2026",

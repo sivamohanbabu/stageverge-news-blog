@@ -24,8 +24,8 @@ export default function AuthorSection() {
       <div className="sony-container">
         <div className="sony-section-head">
           <div>
-            <p className="sony-kicker">ABOUT THE AUTHOR · STAGEVERGE.COM</p>
-            <h2 id="author-title">Author &amp; Engineering Experience</h2>
+            <p className="sony-kicker">HUMAN EXPERIENCE &amp; PRACTICE · STAGEVERGE.COM</p>
+            <h2 id="author-title">Siva Veludurthi — Experience &amp; Programs</h2>
           </div>
 
           <div className="author-track-tabs" role="tablist" aria-label="Filter experience by track">
@@ -50,11 +50,11 @@ export default function AuthorSection() {
             <div className="author-studio-visual">
               <img
                 src={AUTHOR_PROFILE.image}
-                alt="AI & Datacenter Digital Twin engineering studio"
+                alt="Siva Veludurthi training and systems studio"
                 className="author-studio-img"
                 loading="lazy"
               />
-              <span className="author-studio-tag">AI SYSTEMS · DIGITAL TWINS</span>
+              <span className="author-studio-tag">TRAINING · SYSTEMS · PRACTICE</span>
             </div>
             <div className="author-card-banner">
               <div className="author-monogram">{AUTHOR_PROFILE.initials}</div>
@@ -152,7 +152,7 @@ export default function AuthorSection() {
 
             <div className="author-projects-head">
               <p className="sony-kicker">
-                SELECTED REPOSITORIES ({filteredProjects.length})
+                PROGRAMS &amp; PROJECTS ({filteredProjects.length})
               </p>
               {(selectedTrack !== "All" || selectedSkill) && (
                 <button
