@@ -12,6 +12,7 @@ import {
   type BlogCategory,
   type EditorialArticle,
 } from "./data/articles";
+import { AUTHOR_PROFILE } from "./data/author";
 import { Icon } from "./icons";
 import LiveWire from "./live-wire";
 import {
@@ -302,16 +303,35 @@ export default function BlogShell() {
 
   const newsContext = useMemo(() => {
     const headlineLines = stories
-      .slice(0, 12)
+      .slice(0, 15)
       .map(
         (s, i) =>
-          `${i + 1}. [${s.category} | ${s.provider}] ${s.title} (${s.source})`,
+          `${i + 1}. [${s.category} | ${s.provider}] ${s.title} (${s.source}) — ${s.summary}`,
       )
       .join("\n");
     const editorialLines = EDITORIAL_ARTICLES.map(
-      (a) => `- [${a.category}] ${a.title}: ${a.excerpt}`,
+      (a) =>
+        `- [${a.category}] "${a.title}" (${a.publishedAt}, ${a.readTime}): ${a.excerpt} Key takeaways: ${a.takeaways.join(" | ")}`,
     ).join("\n");
-    return `LIVE WIRE HEADLINES:\n${headlineLines}\n\nEDITORIAL DISPATCHES:\n${editorialLines}`;
+    const experienceLines = AUTHOR_PROFILE.experienceHighlights
+      .map((item) => `- ${item.period} — ${item.title}: ${item.detail}`)
+      .join("\n");
+    const projectLines = AUTHOR_PROFILE.projects
+      .map(
+        (p) =>
+          `- ${p.name} [${p.track} · ${p.highlight}] (${p.stack.join(", ")}): ${p.summary} (${p.url})`,
+      )
+      .join("\n");
+    const authorLines = [
+      `Creator: ${AUTHOR_PROFILE.name} (@${AUTHOR_PROFILE.handle}) — ${AUTHOR_PROFILE.role} in ${AUTHOR_PROFILE.location}.`,
+      `Bio: ${AUTHOR_PROFILE.bio}`,
+      `Core Stack: ${AUTHOR_PROFILE.skills.join(", ")}.`,
+      `Sites: ${AUTHOR_PROFILE.stagevergeUrl}, ${AUTHOR_PROFILE.website}, ${AUTHOR_PROFILE.githubUrl}.`,
+      `Experience & Training Highlights:\n${experienceLines}`,
+      `Featured Projects:\n${projectLines}`,
+    ].join("\n");
+
+    return `STAGEVERGE LIVE NEWS WIRE:\n${headlineLines}\n\nSTAGEVERGE EDITORIAL DISPATCHES:\n${editorialLines}\n\nAUTHOR KNOWLEDGE BASE:\n${authorLines}`;
   }, [stories]);
 
   const instantBriefText = useMemo(() => {
